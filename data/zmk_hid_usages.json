@@ -1,0 +1,1107 @@
+{
+ "_source": {
+  "repo": "https://github.com/zmkfirmware/zmk",
+  "commit": "4dd95d7840eb3d5a3f59bb29fbf1ab054715ef85",
+  "fetched": "2026-11-05",
+  "files": [
+   "app/include/dt-bindings/zmk/keys.h",
+   "app/include/dt-bindings/zmk/hid_usage.h",
+   "app/include/dt-bindings/zmk/hid_usage_pages.h",
+   "app/include/dt-bindings/zmk/modifiers.h"
+  ],
+  "note": "usages = HID usage (修飾キー<<24 | ページ<<16 | ID) → keys.h のキー名 (keys.h に出てくる順。先頭が基本の名前)。tools/gen_zmk_hid_usages.py で作る。"
+ },
+ "usages": {
+  "0x00010081": [
+   "SYSTEM_POWER",
+   "SYS_PWR"
+  ],
+  "0x00010082": [
+   "SYSTEM_SLEEP",
+   "SYS_SLEEP"
+  ],
+  "0x00010083": [
+   "SYSTEM_WAKE_UP",
+   "SYS_WAKE"
+  ],
+  "0x00070004": [
+   "A"
+  ],
+  "0x00070005": [
+   "B"
+  ],
+  "0x00070006": [
+   "C"
+  ],
+  "0x00070007": [
+   "D"
+  ],
+  "0x00070008": [
+   "E"
+  ],
+  "0x00070009": [
+   "F"
+  ],
+  "0x0007000A": [
+   "G"
+  ],
+  "0x0007000B": [
+   "H"
+  ],
+  "0x0007000C": [
+   "I"
+  ],
+  "0x0007000D": [
+   "J"
+  ],
+  "0x0007000E": [
+   "K"
+  ],
+  "0x0007000F": [
+   "L"
+  ],
+  "0x00070010": [
+   "M"
+  ],
+  "0x00070011": [
+   "N"
+  ],
+  "0x00070012": [
+   "O"
+  ],
+  "0x00070013": [
+   "P"
+  ],
+  "0x00070014": [
+   "Q"
+  ],
+  "0x00070015": [
+   "R"
+  ],
+  "0x00070016": [
+   "S"
+  ],
+  "0x00070017": [
+   "T"
+  ],
+  "0x00070018": [
+   "U"
+  ],
+  "0x00070019": [
+   "V"
+  ],
+  "0x0007001A": [
+   "W"
+  ],
+  "0x0007001B": [
+   "X"
+  ],
+  "0x0007001C": [
+   "Y"
+  ],
+  "0x0007001D": [
+   "Z"
+  ],
+  "0x0007001E": [
+   "NUMBER_1",
+   "N1"
+  ],
+  "0x0007001F": [
+   "NUMBER_2",
+   "N2"
+  ],
+  "0x00070020": [
+   "NUMBER_3",
+   "N3"
+  ],
+  "0x00070021": [
+   "NUMBER_4",
+   "N4"
+  ],
+  "0x00070022": [
+   "NUMBER_5",
+   "N5"
+  ],
+  "0x00070023": [
+   "NUMBER_6",
+   "N6"
+  ],
+  "0x00070024": [
+   "NUMBER_7",
+   "N7"
+  ],
+  "0x00070025": [
+   "NUMBER_8",
+   "N8"
+  ],
+  "0x00070026": [
+   "NUMBER_9",
+   "N9"
+  ],
+  "0x00070027": [
+   "NUMBER_0",
+   "N0"
+  ],
+  "0x00070028": [
+   "RETURN",
+   "ENTER",
+   "RET"
+  ],
+  "0x00070029": [
+   "ESCAPE",
+   "ESC"
+  ],
+  "0x0007002A": [
+   "BACKSPACE",
+   "BSPC"
+  ],
+  "0x0007002B": [
+   "TAB"
+  ],
+  "0x0007002C": [
+   "SPACE"
+  ],
+  "0x0007002D": [
+   "MINUS"
+  ],
+  "0x0007002E": [
+   "EQUAL"
+  ],
+  "0x00070031": [
+   "BACKSLASH",
+   "BSLH"
+  ],
+  "0x00070032": [
+   "NON_US_HASH",
+   "NUHS"
+  ],
+  "0x00070033": [
+   "SEMICOLON",
+   "SEMI"
+  ],
+  "0x00070034": [
+   "SINGLE_QUOTE",
+   "SQT",
+   "APOSTROPHE",
+   "APOS"
+  ],
+  "0x00070035": [
+   "GRAVE"
+  ],
+  "0x00070036": [
+   "COMMA"
+  ],
+  "0x00070037": [
+   "PERIOD",
+   "DOT"
+  ],
+  "0x00070038": [
+   "SLASH",
+   "FSLH"
+  ],
+  "0x00070039": [
+   "CAPSLOCK",
+   "CAPS",
+   "CLCK"
+  ],
+  "0x0007003A": [
+   "F1"
+  ],
+  "0x0007003B": [
+   "F2"
+  ],
+  "0x0007003C": [
+   "F3"
+  ],
+  "0x0007003D": [
+   "F4"
+  ],
+  "0x0007003E": [
+   "F5"
+  ],
+  "0x0007003F": [
+   "F6"
+  ],
+  "0x00070040": [
+   "F7"
+  ],
+  "0x00070041": [
+   "F8"
+  ],
+  "0x00070042": [
+   "F9"
+  ],
+  "0x00070043": [
+   "F10"
+  ],
+  "0x00070044": [
+   "F11"
+  ],
+  "0x00070045": [
+   "F12"
+  ],
+  "0x00070046": [
+   "PRINTSCREEN",
+   "PSCRN"
+  ],
+  "0x00070047": [
+   "SCROLLLOCK",
+   "SLCK"
+  ],
+  "0x00070048": [
+   "PAUSE_BREAK"
+  ],
+  "0x00070049": [
+   "INSERT",
+   "INS"
+  ],
+  "0x0007004A": [
+   "HOME"
+  ],
+  "0x0007004B": [
+   "PAGE_UP",
+   "PG_UP"
+  ],
+  "0x0007004C": [
+   "DELETE",
+   "DEL"
+  ],
+  "0x0007004D": [
+   "END"
+  ],
+  "0x0007004E": [
+   "PAGE_DOWN",
+   "PG_DN"
+  ],
+  "0x0007004F": [
+   "RIGHT_ARROW",
+   "RIGHT"
+  ],
+  "0x00070050": [
+   "LEFT_ARROW",
+   "LEFT"
+  ],
+  "0x00070051": [
+   "DOWN_ARROW",
+   "DOWN"
+  ],
+  "0x00070052": [
+   "UP_ARROW",
+   "UP"
+  ],
+  "0x00070053": [
+   "KP_NUMLOCK",
+   "KP_NUM",
+   "KP_NLCK"
+  ],
+  "0x00070054": [
+   "KP_DIVIDE",
+   "KP_SLASH"
+  ],
+  "0x00070055": [
+   "KP_MULTIPLY",
+   "KP_ASTERISK"
+  ],
+  "0x00070056": [
+   "KP_MINUS",
+   "KP_SUBTRACT"
+  ],
+  "0x00070057": [
+   "KP_PLUS"
+  ],
+  "0x00070058": [
+   "KP_ENTER"
+  ],
+  "0x00070059": [
+   "KP_NUMBER_1",
+   "KP_N1"
+  ],
+  "0x0007005A": [
+   "KP_NUMBER_2",
+   "KP_N2"
+  ],
+  "0x0007005B": [
+   "KP_NUMBER_3",
+   "KP_N3"
+  ],
+  "0x0007005C": [
+   "KP_NUMBER_4",
+   "KP_N4"
+  ],
+  "0x0007005D": [
+   "KP_NUMBER_5",
+   "KP_N5"
+  ],
+  "0x0007005E": [
+   "KP_NUMBER_6",
+   "KP_N6"
+  ],
+  "0x0007005F": [
+   "KP_NUMBER_7",
+   "KP_N7"
+  ],
+  "0x00070060": [
+   "KP_NUMBER_8",
+   "KP_N8"
+  ],
+  "0x00070061": [
+   "KP_NUMBER_9",
+   "KP_N9"
+  ],
+  "0x00070062": [
+   "KP_NUMBER_0",
+   "KP_N0"
+  ],
+  "0x00070063": [
+   "KP_DOT"
+  ],
+  "0x00070065": [
+   "K_APPLICATION",
+   "K_APP",
+   "K_CONTEXT_MENU",
+   "K_CMENU"
+  ],
+  "0x00070066": [
+   "K_POWER",
+   "K_PWR"
+  ],
+  "0x00070067": [
+   "KP_EQUAL"
+  ],
+  "0x00070068": [
+   "F13"
+  ],
+  "0x00070069": [
+   "F14"
+  ],
+  "0x0007006A": [
+   "F15"
+  ],
+  "0x0007006B": [
+   "F16"
+  ],
+  "0x0007006C": [
+   "F17"
+  ],
+  "0x0007006D": [
+   "F18"
+  ],
+  "0x0007006E": [
+   "F19"
+  ],
+  "0x0007006F": [
+   "F20"
+  ],
+  "0x00070070": [
+   "F21"
+  ],
+  "0x00070071": [
+   "F22"
+  ],
+  "0x00070072": [
+   "F23"
+  ],
+  "0x00070073": [
+   "F24"
+  ],
+  "0x00070074": [
+   "K_EXECUTE",
+   "K_EXEC"
+  ],
+  "0x00070075": [
+   "K_HELP"
+  ],
+  "0x00070076": [
+   "K_MENU"
+  ],
+  "0x00070077": [
+   "K_SELECT"
+  ],
+  "0x00070078": [
+   "K_STOP"
+  ],
+  "0x00070079": [
+   "K_AGAIN",
+   "K_REDO"
+  ],
+  "0x0007007A": [
+   "K_UNDO"
+  ],
+  "0x0007007B": [
+   "K_CUT"
+  ],
+  "0x0007007C": [
+   "K_COPY"
+  ],
+  "0x0007007D": [
+   "K_PASTE"
+  ],
+  "0x0007007E": [
+   "K_FIND"
+  ],
+  "0x0007007F": [
+   "K_MUTE"
+  ],
+  "0x00070080": [
+   "K_VOLUME_UP",
+   "K_VOL_UP"
+  ],
+  "0x00070081": [
+   "K_VOLUME_DOWN",
+   "K_VOL_DN"
+  ],
+  "0x00070082": [
+   "LOCKING_CAPS",
+   "LCAPS"
+  ],
+  "0x00070083": [
+   "LOCKING_NUM",
+   "LNLCK"
+  ],
+  "0x00070084": [
+   "LOCKING_SCROLL",
+   "LSLCK"
+  ],
+  "0x00070085": [
+   "KP_COMMA"
+  ],
+  "0x00070086": [
+   "KP_EQUAL_AS400"
+  ],
+  "0x00070087": [
+   "INTERNATIONAL_1",
+   "INT1",
+   "INT_RO"
+  ],
+  "0x00070088": [
+   "INTERNATIONAL_2",
+   "INT2",
+   "INT_KATAKANAHIRAGANA",
+   "INT_KANA"
+  ],
+  "0x00070089": [
+   "INTERNATIONAL_3",
+   "INT3",
+   "INT_YEN"
+  ],
+  "0x0007008A": [
+   "INTERNATIONAL_4",
+   "INT4",
+   "INT_HENKAN"
+  ],
+  "0x0007008B": [
+   "INTERNATIONAL_5",
+   "INT5",
+   "INT_MUHENKAN"
+  ],
+  "0x0007008C": [
+   "INTERNATIONAL_6",
+   "INT6",
+   "INT_KPJPCOMMA"
+  ],
+  "0x0007008D": [
+   "INTERNATIONAL_7",
+   "INT7"
+  ],
+  "0x0007008E": [
+   "INTERNATIONAL_8",
+   "INT8"
+  ],
+  "0x0007008F": [
+   "INTERNATIONAL_9",
+   "INT9"
+  ],
+  "0x00070090": [
+   "LANGUAGE_1",
+   "LANG1",
+   "LANG_HANGEUL"
+  ],
+  "0x00070091": [
+   "LANGUAGE_2",
+   "LANG2",
+   "LANG_HANJA"
+  ],
+  "0x00070092": [
+   "LANGUAGE_3",
+   "LANG3",
+   "LANG_KATAKANA"
+  ],
+  "0x00070093": [
+   "LANGUAGE_4",
+   "LANG4",
+   "LANG_HIRAGANA"
+  ],
+  "0x00070094": [
+   "LANGUAGE_5",
+   "LANG5",
+   "LANG_ZENKAKUHANKAKU"
+  ],
+  "0x00070095": [
+   "LANGUAGE_6",
+   "LANG6"
+  ],
+  "0x00070096": [
+   "LANGUAGE_7",
+   "LANG7"
+  ],
+  "0x00070097": [
+   "LANGUAGE_8",
+   "LANG8"
+  ],
+  "0x00070098": [
+   "LANGUAGE_9",
+   "LANG9"
+  ],
+  "0x00070099": [
+   "ALT_ERASE"
+  ],
+  "0x0007009A": [
+   "SYSREQ",
+   "ATTENTION"
+  ],
+  "0x0007009B": [
+   "K_CANCEL"
+  ],
+  "0x0007009C": [
+   "CLEAR"
+  ],
+  "0x0007009D": [
+   "PRIOR"
+  ],
+  "0x0007009E": [
+   "RETURN2",
+   "RET2"
+  ],
+  "0x0007009F": [
+   "SEPARATOR"
+  ],
+  "0x000700A0": [
+   "OUT"
+  ],
+  "0x000700A1": [
+   "OPER"
+  ],
+  "0x000700A2": [
+   "CLEAR_AGAIN"
+  ],
+  "0x000700A3": [
+   "CRSEL"
+  ],
+  "0x000700A4": [
+   "EXSEL"
+  ],
+  "0x000700B6": [
+   "KP_LEFT_PARENTHESIS",
+   "KP_LPAR"
+  ],
+  "0x000700B7": [
+   "KP_RIGHT_PARENTHESIS",
+   "KP_RPAR"
+  ],
+  "0x000700D8": [
+   "KP_CLEAR"
+  ],
+  "0x000700E0": [
+   "LEFT_CONTROL",
+   "LCTRL"
+  ],
+  "0x000700E1": [
+   "LEFT_SHIFT",
+   "LSHIFT",
+   "LSHFT"
+  ],
+  "0x000700E2": [
+   "LEFT_ALT",
+   "LALT"
+  ],
+  "0x000700E3": [
+   "LEFT_GUI",
+   "LGUI",
+   "LEFT_WIN",
+   "LWIN",
+   "LEFT_COMMAND",
+   "LCMD",
+   "LEFT_META",
+   "LMETA"
+  ],
+  "0x000700E4": [
+   "RIGHT_CONTROL",
+   "RCTRL"
+  ],
+  "0x000700E5": [
+   "RIGHT_SHIFT",
+   "RSHIFT",
+   "RSHFT"
+  ],
+  "0x000700E6": [
+   "RIGHT_ALT",
+   "RALT"
+  ],
+  "0x000700E7": [
+   "RIGHT_GUI",
+   "RGUI",
+   "RIGHT_WIN",
+   "RWIN",
+   "RIGHT_COMMAND",
+   "RCMD",
+   "RIGHT_META",
+   "RMETA"
+  ],
+  "0x000C0030": [
+   "C_POWER",
+   "C_PWR"
+  ],
+  "0x000C0031": [
+   "C_RESET"
+  ],
+  "0x000C0032": [
+   "C_SLEEP"
+  ],
+  "0x000C0034": [
+   "C_SLEEP_MODE"
+  ],
+  "0x000C0040": [
+   "C_MENU"
+  ],
+  "0x000C0041": [
+   "C_MENU_PICK",
+   "C_MENU_SELECT"
+  ],
+  "0x000C0042": [
+   "C_MENU_UP"
+  ],
+  "0x000C0043": [
+   "C_MENU_DOWN"
+  ],
+  "0x000C0044": [
+   "C_MENU_LEFT"
+  ],
+  "0x000C0045": [
+   "C_MENU_RIGHT"
+  ],
+  "0x000C0046": [
+   "C_MENU_ESCAPE",
+   "C_MENU_ESC"
+  ],
+  "0x000C0047": [
+   "C_MENU_INCREASE",
+   "C_MENU_INC"
+  ],
+  "0x000C0048": [
+   "C_MENU_DECREASE",
+   "C_MENU_DEC"
+  ],
+  "0x000C0060": [
+   "C_DATA_ON_SCREEN"
+  ],
+  "0x000C0061": [
+   "C_CAPTIONS",
+   "C_SUBTITLES"
+  ],
+  "0x000C0065": [
+   "C_SNAPSHOT"
+  ],
+  "0x000C0067": [
+   "C_PIP"
+  ],
+  "0x000C0069": [
+   "C_RED_BUTTON",
+   "C_RED"
+  ],
+  "0x000C006A": [
+   "C_GREEN_BUTTON",
+   "C_GREEN"
+  ],
+  "0x000C006B": [
+   "C_BLUE_BUTTON",
+   "C_BLUE"
+  ],
+  "0x000C006C": [
+   "C_YELLOW_BUTTON",
+   "C_YELLOW"
+  ],
+  "0x000C006D": [
+   "C_ASPECT"
+  ],
+  "0x000C0082": [
+   "C_MEDIA_STEP",
+   "C_MODE_STEP"
+  ],
+  "0x000C0083": [
+   "C_RECALL_LAST",
+   "C_CHAN_LAST"
+  ],
+  "0x000C0089": [
+   "C_MEDIA_TV"
+  ],
+  "0x000C008A": [
+   "C_MEDIA_WWW"
+  ],
+  "0x000C008B": [
+   "C_MEDIA_DVD"
+  ],
+  "0x000C008C": [
+   "C_MEDIA_PHONE"
+  ],
+  "0x000C008F": [
+   "C_MEDIA_GAMES"
+  ],
+  "0x000C0091": [
+   "C_MEDIA_CD"
+  ],
+  "0x000C0092": [
+   "C_MEDIA_VCR"
+  ],
+  "0x000C0093": [
+   "C_MEDIA_TUNER"
+  ],
+  "0x000C0094": [
+   "C_QUIT"
+  ],
+  "0x000C0095": [
+   "C_HELP"
+  ],
+  "0x000C0096": [
+   "C_MEDIA_TAPE"
+  ],
+  "0x000C0097": [
+   "C_MEDIA_CABLE"
+  ],
+  "0x000C009A": [
+   "C_MEDIA_HOME"
+  ],
+  "0x000C009C": [
+   "C_CHANNEL_INC",
+   "C_CHAN_INC"
+  ],
+  "0x000C009D": [
+   "C_CHANNEL_DEC",
+   "C_CHAN_DEC"
+  ],
+  "0x000C00A0": [
+   "C_MEDIA_VCR_PLUS"
+  ],
+  "0x000C00B0": [
+   "C_PLAY"
+  ],
+  "0x000C00B1": [
+   "C_PAUSE"
+  ],
+  "0x000C00B2": [
+   "C_RECORD",
+   "C_REC"
+  ],
+  "0x000C00B3": [
+   "C_FAST_FORWARD",
+   "C_FF"
+  ],
+  "0x000C00B4": [
+   "C_REWIND",
+   "C_RW"
+  ],
+  "0x000C00B5": [
+   "C_NEXT"
+  ],
+  "0x000C00B6": [
+   "C_PREVIOUS",
+   "C_PREV"
+  ],
+  "0x000C00B7": [
+   "C_STOP"
+  ],
+  "0x000C00B8": [
+   "C_EJECT"
+  ],
+  "0x000C00B9": [
+   "C_RANDOM_PLAY",
+   "C_SHUFFLE"
+  ],
+  "0x000C00BC": [
+   "C_REPEAT"
+  ],
+  "0x000C00BF": [
+   "C_SLOW_TRACKING",
+   "C_SLOW2"
+  ],
+  "0x000C00CC": [
+   "C_STOP_EJECT"
+  ],
+  "0x000C00CD": [
+   "C_PLAY_PAUSE",
+   "C_PP"
+  ],
+  "0x000C00CF": [
+   "C_VOICE_COMMAND"
+  ],
+  "0x000C00E2": [
+   "C_MUTE"
+  ],
+  "0x000C00E5": [
+   "C_BASS_BOOST"
+  ],
+  "0x000C00E9": [
+   "C_VOLUME_UP",
+   "C_VOL_UP"
+  ],
+  "0x000C00EA": [
+   "C_VOLUME_DOWN",
+   "C_VOL_DN"
+  ],
+  "0x000C00F5": [
+   "C_SLOW"
+  ],
+  "0x000C0184": [
+   "C_AL_WORD"
+  ],
+  "0x000C0185": [
+   "C_AL_TEXT_EDITOR"
+  ],
+  "0x000C0186": [
+   "C_AL_SPREADSHEET",
+   "C_AL_SHEET"
+  ],
+  "0x000C0189": [
+   "C_AL_DATABASE",
+   "C_AL_DB"
+  ],
+  "0x000C018A": [
+   "C_AL_EMAIL",
+   "C_AL_MAIL"
+  ],
+  "0x000C018B": [
+   "C_AL_NEWS"
+  ],
+  "0x000C018C": [
+   "C_AL_VOICEMAIL"
+  ],
+  "0x000C018E": [
+   "C_AL_CALENDAR",
+   "C_AL_CAL"
+  ],
+  "0x000C0190": [
+   "C_AL_JOURNAL"
+  ],
+  "0x000C0191": [
+   "C_AL_FINANCE"
+  ],
+  "0x000C0192": [
+   "C_AL_CALCULATOR",
+   "C_AL_CALC"
+  ],
+  "0x000C0196": [
+   "C_AL_WWW"
+  ],
+  "0x000C0199": [
+   "C_AL_NETWORK_CHAT",
+   "C_AL_CHAT"
+  ],
+  "0x000C019C": [
+   "C_AL_LOGOFF"
+  ],
+  "0x000C019F": [
+   "C_AL_CONTROL_PANEL"
+  ],
+  "0x000C01A6": [
+   "C_AL_HELP"
+  ],
+  "0x000C01A7": [
+   "C_AL_DOCUMENTS",
+   "C_AL_DOCS"
+  ],
+  "0x000C01AB": [
+   "C_AL_SPELLCHECK",
+   "C_AL_SPELL"
+  ],
+  "0x000C01B1": [
+   "C_AL_SCREEN_SAVER"
+  ],
+  "0x000C01B4": [
+   "C_AL_FILE_BROWSER",
+   "C_AL_FILES"
+  ],
+  "0x000C01B6": [
+   "C_AL_IMAGE_BROWSER",
+   "C_AL_IMAGES"
+  ],
+  "0x000C01B7": [
+   "C_AL_AUDIO_BROWSER",
+   "C_AL_AUDIO",
+   "C_AL_MUSIC"
+  ],
+  "0x000C01B8": [
+   "C_AL_MOVIE_BROWSER",
+   "C_AL_MOVIES"
+  ],
+  "0x000C0201": [
+   "C_AC_NEW"
+  ],
+  "0x000C0202": [
+   "C_AC_OPEN"
+  ],
+  "0x000C0203": [
+   "C_AC_CLOSE"
+  ],
+  "0x000C0204": [
+   "C_AC_EXIT"
+  ],
+  "0x000C0207": [
+   "C_AC_SAVE"
+  ],
+  "0x000C0208": [
+   "C_AC_PRINT"
+  ],
+  "0x000C0209": [
+   "C_AC_PROPERTIES",
+   "C_AC_PROPS"
+  ],
+  "0x000C021A": [
+   "C_AC_UNDO"
+  ],
+  "0x000C021B": [
+   "C_AC_COPY"
+  ],
+  "0x000C021C": [
+   "C_AC_CUT"
+  ],
+  "0x000C021D": [
+   "C_AC_PASTE"
+  ],
+  "0x000C021F": [
+   "C_AC_FIND"
+  ],
+  "0x000C0221": [
+   "C_AC_SEARCH"
+  ],
+  "0x000C0222": [
+   "C_AC_GOTO"
+  ],
+  "0x000C0223": [
+   "C_AC_HOME"
+  ],
+  "0x000C0224": [
+   "C_AC_BACK"
+  ],
+  "0x000C0225": [
+   "C_AC_FORWARD"
+  ],
+  "0x000C0226": [
+   "C_AC_STOP"
+  ],
+  "0x000C0227": [
+   "C_AC_REFRESH"
+  ],
+  "0x000C022A": [
+   "C_AC_BOOKMARKS",
+   "C_AC_FAVORITES",
+   "C_AC_FAVOURITES"
+  ],
+  "0x000C022D": [
+   "C_AC_ZOOM_IN"
+  ],
+  "0x000C022E": [
+   "C_AC_ZOOM_OUT"
+  ],
+  "0x000C022F": [
+   "C_AC_ZOOM"
+  ],
+  "0x000C0232": [
+   "C_AC_VIEW_TOGGLE"
+  ],
+  "0x000C0233": [
+   "C_AC_SCROLL_UP"
+  ],
+  "0x000C0234": [
+   "C_AC_SCROLL_DOWN"
+  ],
+  "0x000C023D": [
+   "C_AC_EDIT"
+  ],
+  "0x000C025F": [
+   "C_AC_CANCEL"
+  ],
+  "0x000C0269": [
+   "C_AC_INSERT",
+   "C_AC_INS"
+  ],
+  "0x000C026A": [
+   "C_AC_DEL"
+  ],
+  "0x000C0279": [
+   "C_AC_REDO"
+  ],
+  "0x000C0289": [
+   "C_AC_REPLY"
+  ],
+  "0x000C028B": [
+   "C_AC_FORWARD_MAIL"
+  ],
+  "0x000C028C": [
+   "C_AC_SEND"
+  ],
+  "0x0207001E": [
+   "EXCLAMATION",
+   "EXCL"
+  ],
+  "0x0207001F": [
+   "AT_SIGN",
+   "AT"
+  ],
+  "0x02070020": [
+   "HASH",
+   "POUND"
+  ],
+  "0x02070021": [
+   "DOLLAR",
+   "DLLR"
+  ],
+  "0x02070022": [
+   "PERCENT",
+   "PRCNT"
+  ],
+  "0x02070023": [
+   "CARET"
+  ],
+  "0x02070024": [
+   "AMPERSAND",
+   "AMPS"
+  ],
+  "0x02070025": [
+   "ASTERISK",
+   "ASTRK",
+   "STAR"
+  ],
+  "0x0207002D": [
+   "UNDERSCORE",
+   "UNDER"
+  ],
+  "0x0207002E": [
+   "PLUS"
+  ],
+  "0x02070031": [
+   "PIPE"
+  ],
+  "0x02070032": [
+   "TILDE2"
+  ],
+  "0x02070033": [
+   "COLON"
+  ],
+  "0x02070035": [
+   "TILDE"
+  ],
+  "0x02070036": [
+   "LESS_THAN",
+   "LT"
+  ],
+  "0x02070038": [
+   "QUESTION",
+   "QMARK"
+  ],
+  "0x02070053": [
+   "CLEAR2"
+  ],
+  "0x02070064": [
+   "PIPE2"
+  ]
+ }
+}

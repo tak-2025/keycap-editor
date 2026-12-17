@@ -1,0 +1,2245 @@
+{
+  "KC_A": {
+    "label": "A",
+    "aliases": []
+  },
+  "KC_B": {
+    "label": "B",
+    "aliases": []
+  },
+  "KC_C": {
+    "label": "C",
+    "aliases": []
+  },
+  "KC_D": {
+    "label": "D",
+    "aliases": []
+  },
+  "KC_E": {
+    "label": "E",
+    "aliases": []
+  },
+  "KC_F": {
+    "label": "F",
+    "aliases": []
+  },
+  "KC_G": {
+    "label": "G",
+    "aliases": []
+  },
+  "KC_H": {
+    "label": "H",
+    "aliases": []
+  },
+  "KC_I": {
+    "label": "I",
+    "aliases": []
+  },
+  "KC_J": {
+    "label": "J",
+    "aliases": []
+  },
+  "KC_K": {
+    "label": "K",
+    "aliases": []
+  },
+  "KC_L": {
+    "label": "L",
+    "aliases": []
+  },
+  "KC_M": {
+    "label": "M",
+    "aliases": []
+  },
+  "KC_N": {
+    "label": "N",
+    "aliases": []
+  },
+  "KC_O": {
+    "label": "O",
+    "aliases": []
+  },
+  "KC_P": {
+    "label": "P",
+    "aliases": []
+  },
+  "KC_Q": {
+    "label": "Q",
+    "aliases": []
+  },
+  "KC_R": {
+    "label": "R",
+    "aliases": []
+  },
+  "KC_S": {
+    "label": "S",
+    "aliases": []
+  },
+  "KC_T": {
+    "label": "T",
+    "aliases": []
+  },
+  "KC_U": {
+    "label": "U",
+    "aliases": []
+  },
+  "KC_V": {
+    "label": "V",
+    "aliases": []
+  },
+  "KC_W": {
+    "label": "W",
+    "aliases": []
+  },
+  "KC_X": {
+    "label": "X",
+    "aliases": []
+  },
+  "KC_Y": {
+    "label": "Y",
+    "aliases": []
+  },
+  "KC_Z": {
+    "label": "Z",
+    "aliases": []
+  },
+  "KC_1": {
+    "label": "1",
+    "aliases": []
+  },
+  "KC_2": {
+    "label": "2",
+    "aliases": []
+  },
+  "KC_3": {
+    "label": "3",
+    "aliases": []
+  },
+  "KC_4": {
+    "label": "4",
+    "aliases": []
+  },
+  "KC_5": {
+    "label": "5",
+    "aliases": []
+  },
+  "KC_6": {
+    "label": "6",
+    "aliases": []
+  },
+  "KC_7": {
+    "label": "7",
+    "aliases": []
+  },
+  "KC_8": {
+    "label": "8",
+    "aliases": []
+  },
+  "KC_9": {
+    "label": "9",
+    "aliases": []
+  },
+  "KC_0": {
+    "label": "0",
+    "aliases": []
+  },
+  "KC_ENTER": {
+    "label": "Enter",
+    "aliases": [
+      "KC_ENT"
+    ]
+  },
+  "KC_ESCAPE": {
+    "label": "Esc",
+    "aliases": [
+      "KC_ESC"
+    ]
+  },
+  "KC_BACKSPACE": {
+    "label": "BS",
+    "aliases": [
+      "KC_BSPC"
+    ]
+  },
+  "KC_TAB": {
+    "label": "Tab",
+    "aliases": []
+  },
+  "KC_SPACE": {
+    "label": "Space",
+    "aliases": [
+      "KC_SPC"
+    ]
+  },
+  "KC_MINUS": {
+    "label": "-",
+    "aliases": [
+      "KC_MINS"
+    ]
+  },
+  "KC_EQUAL": {
+    "label": "=",
+    "aliases": [
+      "KC_EQL"
+    ]
+  },
+  "KC_LEFT_BRACKET": {
+    "label": "[",
+    "aliases": [
+      "KC_LBRC"
+    ]
+  },
+  "KC_RIGHT_BRACKET": {
+    "label": "]",
+    "aliases": [
+      "KC_RBRC"
+    ]
+  },
+  "KC_BACKSLASH": {
+    "label": "\\",
+    "aliases": [
+      "KC_BSLS"
+    ]
+  },
+  "KC_NONUS_HASH": {
+    "label": "#",
+    "aliases": [
+      "KC_NUHS"
+    ]
+  },
+  "KC_SEMICOLON": {
+    "label": ";",
+    "aliases": [
+      "KC_SCLN"
+    ]
+  },
+  "KC_QUOTE": {
+    "label": "'",
+    "aliases": [
+      "KC_QUOT"
+    ]
+  },
+  "KC_GRAVE": {
+    "label": "`",
+    "aliases": [
+      "KC_GRV"
+    ]
+  },
+  "KC_COMMA": {
+    "label": ",",
+    "aliases": [
+      "KC_COMM"
+    ]
+  },
+  "KC_DOT": {
+    "label": ".",
+    "aliases": []
+  },
+  "KC_SLASH": {
+    "label": "/",
+    "aliases": [
+      "KC_SLSH"
+    ]
+  },
+  "KC_CAPS_LOCK": {
+    "label": "Caps",
+    "aliases": [
+      "KC_CAPS"
+    ]
+  },
+  "KC_F1": {
+    "label": "F1",
+    "aliases": []
+  },
+  "KC_F2": {
+    "label": "F2",
+    "aliases": []
+  },
+  "KC_F3": {
+    "label": "F3",
+    "aliases": []
+  },
+  "KC_F4": {
+    "label": "F4",
+    "aliases": []
+  },
+  "KC_F5": {
+    "label": "F5",
+    "aliases": []
+  },
+  "KC_F6": {
+    "label": "F6",
+    "aliases": []
+  },
+  "KC_F7": {
+    "label": "F7",
+    "aliases": []
+  },
+  "KC_F8": {
+    "label": "F8",
+    "aliases": []
+  },
+  "KC_F9": {
+    "label": "F9",
+    "aliases": []
+  },
+  "KC_F10": {
+    "label": "F10",
+    "aliases": []
+  },
+  "KC_F11": {
+    "label": "F11",
+    "aliases": []
+  },
+  "KC_F12": {
+    "label": "F12",
+    "aliases": []
+  },
+  "KC_F13": {
+    "label": "F13",
+    "aliases": []
+  },
+  "KC_F14": {
+    "label": "F14",
+    "aliases": []
+  },
+  "KC_F15": {
+    "label": "F15",
+    "aliases": []
+  },
+  "KC_F16": {
+    "label": "F16",
+    "aliases": []
+  },
+  "KC_F17": {
+    "label": "F17",
+    "aliases": []
+  },
+  "KC_F18": {
+    "label": "F18",
+    "aliases": []
+  },
+  "KC_F19": {
+    "label": "F19",
+    "aliases": []
+  },
+  "KC_F20": {
+    "label": "F20",
+    "aliases": []
+  },
+  "KC_F21": {
+    "label": "F21",
+    "aliases": []
+  },
+  "KC_F22": {
+    "label": "F22",
+    "aliases": []
+  },
+  "KC_F23": {
+    "label": "F23",
+    "aliases": []
+  },
+  "KC_F24": {
+    "label": "F24",
+    "aliases": []
+  },
+  "KC_PRINT_SCREEN": {
+    "label": "PrtSc",
+    "aliases": [
+      "KC_PSCR"
+    ]
+  },
+  "KC_SCROLL_LOCK": {
+    "label": "ScrLk",
+    "aliases": [
+      "KC_SCRL",
+      "KC_BRMD"
+    ]
+  },
+  "KC_PAUSE": {
+    "label": "Pause",
+    "aliases": [
+      "KC_PAUS",
+      "KC_BRK",
+      "KC_BRMU"
+    ]
+  },
+  "KC_INSERT": {
+    "label": "Ins",
+    "aliases": [
+      "KC_INS"
+    ]
+  },
+  "KC_HOME": {
+    "label": "Home",
+    "aliases": []
+  },
+  "KC_PAGE_UP": {
+    "label": "PgUp",
+    "aliases": [
+      "KC_PGUP"
+    ]
+  },
+  "KC_DELETE": {
+    "label": "Del",
+    "aliases": [
+      "KC_DEL"
+    ]
+  },
+  "KC_END": {
+    "label": "End",
+    "aliases": []
+  },
+  "KC_PAGE_DOWN": {
+    "label": "PgDn",
+    "aliases": [
+      "KC_PGDN"
+    ]
+  },
+  "KC_RIGHT": {
+    "label": "→",
+    "aliases": [
+      "KC_RGHT"
+    ]
+  },
+  "KC_LEFT": {
+    "label": "←",
+    "aliases": []
+  },
+  "KC_DOWN": {
+    "label": "↓",
+    "aliases": []
+  },
+  "KC_UP": {
+    "label": "↑",
+    "aliases": []
+  },
+  "KC_NUM_LOCK": {
+    "label": "NumLk",
+    "aliases": [
+      "KC_NUM"
+    ]
+  },
+  "KC_KP_SLASH": {
+    "label": "KP/",
+    "aliases": [
+      "KC_PSLS"
+    ]
+  },
+  "KC_KP_ASTERISK": {
+    "label": "KP*",
+    "aliases": [
+      "KC_PAST"
+    ]
+  },
+  "KC_KP_MINUS": {
+    "label": "KP-",
+    "aliases": [
+      "KC_PMNS"
+    ]
+  },
+  "KC_KP_PLUS": {
+    "label": "KP+",
+    "aliases": [
+      "KC_PPLS"
+    ]
+  },
+  "KC_KP_ENTER": {
+    "label": "KPEnt",
+    "aliases": [
+      "KC_PENT"
+    ]
+  },
+  "KC_KP_1": {
+    "label": "KP1",
+    "aliases": [
+      "KC_P1"
+    ]
+  },
+  "KC_KP_2": {
+    "label": "KP2",
+    "aliases": [
+      "KC_P2"
+    ]
+  },
+  "KC_KP_3": {
+    "label": "KP3",
+    "aliases": [
+      "KC_P3"
+    ]
+  },
+  "KC_KP_4": {
+    "label": "KP4",
+    "aliases": [
+      "KC_P4"
+    ]
+  },
+  "KC_KP_5": {
+    "label": "KP5",
+    "aliases": [
+      "KC_P5"
+    ]
+  },
+  "KC_KP_6": {
+    "label": "KP6",
+    "aliases": [
+      "KC_P6"
+    ]
+  },
+  "KC_KP_7": {
+    "label": "KP7",
+    "aliases": [
+      "KC_P7"
+    ]
+  },
+  "KC_KP_8": {
+    "label": "KP8",
+    "aliases": [
+      "KC_P8"
+    ]
+  },
+  "KC_KP_9": {
+    "label": "KP9",
+    "aliases": [
+      "KC_P9"
+    ]
+  },
+  "KC_KP_0": {
+    "label": "KP0",
+    "aliases": [
+      "KC_P0"
+    ]
+  },
+  "KC_KP_DOT": {
+    "label": "KP.",
+    "aliases": [
+      "KC_PDOT"
+    ]
+  },
+  "KC_NONUS_BACKSLASH": {
+    "label": "\\",
+    "aliases": [
+      "KC_NUBS"
+    ]
+  },
+  "KC_APPLICATION": {
+    "label": "Menu",
+    "aliases": [
+      "KC_APP"
+    ]
+  },
+  "KC_KB_POWER": {
+    "label": "Power",
+    "aliases": []
+  },
+  "KC_KP_EQUAL": {
+    "label": "KP=",
+    "aliases": [
+      "KC_PEQL"
+    ]
+  },
+  "KC_EXECUTE": {
+    "label": "Exec",
+    "aliases": [
+      "KC_EXEC"
+    ]
+  },
+  "KC_HELP": {
+    "label": "Help",
+    "aliases": []
+  },
+  "KC_MENU": {
+    "label": "Menu",
+    "aliases": []
+  },
+  "KC_SELECT": {
+    "label": "Select",
+    "aliases": [
+      "KC_SLCT"
+    ]
+  },
+  "KC_STOP": {
+    "label": "Stop",
+    "aliases": []
+  },
+  "KC_AGAIN": {
+    "label": "Redo",
+    "aliases": [
+      "KC_AGIN"
+    ]
+  },
+  "KC_UNDO": {
+    "label": "Undo",
+    "aliases": []
+  },
+  "KC_CUT": {
+    "label": "Cut",
+    "aliases": []
+  },
+  "KC_COPY": {
+    "label": "Copy",
+    "aliases": []
+  },
+  "KC_PASTE": {
+    "label": "Paste",
+    "aliases": [
+      "KC_PSTE"
+    ]
+  },
+  "KC_FIND": {
+    "label": "Find",
+    "aliases": []
+  },
+  "KC_KB_MUTE": {
+    "label": "Mute",
+    "aliases": []
+  },
+  "KC_KB_VOLUME_UP": {
+    "label": "Vol+",
+    "aliases": []
+  },
+  "KC_KB_VOLUME_DOWN": {
+    "label": "Vol-",
+    "aliases": []
+  },
+  "KC_LOCKING_CAPS_LOCK": {
+    "label": "LCaps",
+    "aliases": [
+      "KC_LCAP"
+    ]
+  },
+  "KC_LOCKING_NUM_LOCK": {
+    "label": "LNumLk",
+    "aliases": [
+      "KC_LNUM"
+    ]
+  },
+  "KC_LOCKING_SCROLL_LOCK": {
+    "label": "LScrLk",
+    "aliases": [
+      "KC_LSCR"
+    ]
+  },
+  "KC_KP_COMMA": {
+    "label": "KP,",
+    "aliases": [
+      "KC_PCMM"
+    ]
+  },
+  "KC_INTERNATIONAL_1": {
+    "label": "ろ",
+    "aliases": [
+      "KC_INT1"
+    ]
+  },
+  "KC_INTERNATIONAL_2": {
+    "label": "かな",
+    "aliases": [
+      "KC_INT2"
+    ]
+  },
+  "KC_INTERNATIONAL_3": {
+    "label": "¥",
+    "aliases": [
+      "KC_INT3"
+    ]
+  },
+  "KC_INTERNATIONAL_4": {
+    "label": "変換",
+    "aliases": [
+      "KC_INT4"
+    ]
+  },
+  "KC_INTERNATIONAL_5": {
+    "label": "無変換",
+    "aliases": [
+      "KC_INT5"
+    ]
+  },
+  "KC_INTERNATIONAL_6": {
+    "label": ",",
+    "aliases": [
+      "KC_INT6"
+    ]
+  },
+  "KC_INTERNATIONAL_7": {
+    "label": "Int7",
+    "aliases": [
+      "KC_INT7"
+    ]
+  },
+  "KC_INTERNATIONAL_8": {
+    "label": "Int8",
+    "aliases": [
+      "KC_INT8"
+    ]
+  },
+  "KC_INTERNATIONAL_9": {
+    "label": "Int9",
+    "aliases": [
+      "KC_INT9"
+    ]
+  },
+  "KC_LANGUAGE_1": {
+    "label": "英数",
+    "aliases": [
+      "KC_LNG1"
+    ]
+  },
+  "KC_LANGUAGE_2": {
+    "label": "かな",
+    "aliases": [
+      "KC_LNG2"
+    ]
+  },
+  "KC_LANGUAGE_3": {
+    "label": "カタカナ",
+    "aliases": [
+      "KC_LNG3"
+    ]
+  },
+  "KC_LANGUAGE_4": {
+    "label": "ひらがな",
+    "aliases": [
+      "KC_LNG4"
+    ]
+  },
+  "KC_LANGUAGE_5": {
+    "label": "半/全",
+    "aliases": [
+      "KC_LNG5"
+    ]
+  },
+  "KC_LANGUAGE_6": {
+    "label": "Lang6",
+    "aliases": [
+      "KC_LNG6"
+    ]
+  },
+  "KC_LANGUAGE_7": {
+    "label": "Lang7",
+    "aliases": [
+      "KC_LNG7"
+    ]
+  },
+  "KC_LANGUAGE_8": {
+    "label": "Lang8",
+    "aliases": [
+      "KC_LNG8"
+    ]
+  },
+  "KC_LANGUAGE_9": {
+    "label": "Lang9",
+    "aliases": [
+      "KC_LNG9"
+    ]
+  },
+  "KC_ALTERNATE_ERASE": {
+    "label": "AltErs",
+    "aliases": [
+      "KC_ERAS"
+    ]
+  },
+  "KC_SYSTEM_REQUEST": {
+    "label": "SysRq",
+    "aliases": [
+      "KC_SYRQ"
+    ]
+  },
+  "KC_CANCEL": {
+    "label": "Cancel",
+    "aliases": [
+      "KC_CNCL"
+    ]
+  },
+  "KC_CLEAR": {
+    "label": "Clear",
+    "aliases": [
+      "KC_CLR"
+    ]
+  },
+  "KC_PRIOR": {
+    "label": "Prior",
+    "aliases": [
+      "KC_PRIR"
+    ]
+  },
+  "KC_SEPARATOR": {
+    "label": "Sep",
+    "aliases": [
+      "KC_SEPR"
+    ]
+  },
+  "KC_OUT": {
+    "label": "Out",
+    "aliases": []
+  },
+  "KC_OPER": {
+    "label": "Oper",
+    "aliases": []
+  },
+  "KC_CLEAR_AGAIN": {
+    "label": "ClrAgn",
+    "aliases": [
+      "KC_CLAG"
+    ]
+  },
+  "KC_CRSEL": {
+    "label": "CrSel",
+    "aliases": [
+      "KC_CRSL"
+    ]
+  },
+  "KC_EXSEL": {
+    "label": "ExSel",
+    "aliases": [
+      "KC_EXSL"
+    ]
+  },
+  "KC_LEFT_CTRL": {
+    "label": "Ctrl",
+    "aliases": [
+      "KC_LCTL"
+    ]
+  },
+  "KC_LEFT_SHIFT": {
+    "label": "Shift",
+    "aliases": [
+      "KC_LSFT"
+    ]
+  },
+  "KC_LEFT_ALT": {
+    "label": "Alt",
+    "aliases": [
+      "KC_LALT",
+      "KC_LOPT"
+    ]
+  },
+  "KC_LEFT_GUI": {
+    "label": "Win",
+    "aliases": [
+      "KC_LGUI",
+      "KC_LCMD",
+      "KC_LWIN"
+    ]
+  },
+  "KC_RIGHT_CTRL": {
+    "label": "Ctrl",
+    "aliases": [
+      "KC_RCTL"
+    ]
+  },
+  "KC_RIGHT_SHIFT": {
+    "label": "Shift",
+    "aliases": [
+      "KC_RSFT"
+    ]
+  },
+  "KC_RIGHT_ALT": {
+    "label": "Alt",
+    "aliases": [
+      "KC_RALT",
+      "KC_ROPT",
+      "KC_ALGR"
+    ]
+  },
+  "KC_RIGHT_GUI": {
+    "label": "Win",
+    "aliases": [
+      "KC_RGUI",
+      "KC_RCMD",
+      "KC_RWIN"
+    ]
+  },
+  "KC_SYSTEM_POWER": {
+    "label": "Power",
+    "aliases": [
+      "KC_PWR"
+    ]
+  },
+  "KC_SYSTEM_SLEEP": {
+    "label": "Sleep",
+    "aliases": [
+      "KC_SLEP"
+    ]
+  },
+  "KC_SYSTEM_WAKE": {
+    "label": "Wake",
+    "aliases": [
+      "KC_WAKE"
+    ]
+  },
+  "KC_MAIL": {
+    "label": "Mail",
+    "aliases": []
+  },
+  "KC_CALCULATOR": {
+    "label": "Calc",
+    "aliases": [
+      "KC_CALC"
+    ]
+  },
+  "KC_MY_COMPUTER": {
+    "label": "PC",
+    "aliases": [
+      "KC_MYCM"
+    ]
+  },
+  "KC_WWW_SEARCH": {
+    "label": "Search",
+    "aliases": [
+      "KC_WSCH"
+    ]
+  },
+  "KC_WWW_HOME": {
+    "label": "WWW",
+    "aliases": [
+      "KC_WHOM"
+    ]
+  },
+  "KC_WWW_BACK": {
+    "label": "Back",
+    "aliases": [
+      "KC_WBAK"
+    ]
+  },
+  "KC_WWW_FORWARD": {
+    "label": "Fwd",
+    "aliases": [
+      "KC_WFWD"
+    ]
+  },
+  "KC_WWW_STOP": {
+    "label": "Stop",
+    "aliases": [
+      "KC_WSTP"
+    ]
+  },
+  "KC_WWW_REFRESH": {
+    "label": "Reload",
+    "aliases": [
+      "KC_WREF"
+    ]
+  },
+  "KC_WWW_FAVORITES": {
+    "label": "BkMk",
+    "aliases": [
+      "KC_WFAV"
+    ]
+  },
+  "KC_MEDIA_NEXT_TRACK": {
+    "label": "Next",
+    "aliases": [
+      "KC_MNXT"
+    ]
+  },
+  "KC_MEDIA_PREV_TRACK": {
+    "label": "Prev",
+    "aliases": [
+      "KC_MPRV"
+    ]
+  },
+  "KC_MEDIA_STOP": {
+    "label": "Stop",
+    "aliases": [
+      "KC_MSTP"
+    ]
+  },
+  "KC_MEDIA_PLAY_PAUSE": {
+    "label": "Play",
+    "aliases": [
+      "KC_MPLY"
+    ]
+  },
+  "KC_MEDIA_SELECT": {
+    "label": "Media",
+    "aliases": [
+      "KC_MSEL"
+    ]
+  },
+  "KC_MEDIA_EJECT": {
+    "label": "Eject",
+    "aliases": [
+      "KC_EJCT"
+    ]
+  },
+  "KC_MEDIA_FAST_FORWARD": {
+    "label": "FF",
+    "aliases": [
+      "KC_MFFD"
+    ]
+  },
+  "KC_MEDIA_REWIND": {
+    "label": "Rew",
+    "aliases": [
+      "KC_MRWD"
+    ]
+  },
+  "KC_AUDIO_MUTE": {
+    "label": "Mute",
+    "aliases": [
+      "KC_MUTE"
+    ]
+  },
+  "KC_AUDIO_VOL_UP": {
+    "label": "Vol+",
+    "aliases": [
+      "KC_VOLU"
+    ]
+  },
+  "KC_AUDIO_VOL_DOWN": {
+    "label": "Vol-",
+    "aliases": [
+      "KC_VOLD"
+    ]
+  },
+  "KC_BRIGHTNESS_UP": {
+    "label": "Bri+",
+    "aliases": [
+      "KC_BRIU"
+    ]
+  },
+  "KC_BRIGHTNESS_DOWN": {
+    "label": "Bri-",
+    "aliases": [
+      "KC_BRID"
+    ]
+  },
+  "KC_CONTROL_PANEL": {
+    "label": "Config",
+    "aliases": [
+      "KC_CPNL"
+    ]
+  },
+  "KC_ASSISTANT": {
+    "label": "Assist",
+    "aliases": [
+      "KC_ASST"
+    ]
+  },
+  "KC_MISSION_CONTROL": {
+    "label": "Missn",
+    "aliases": [
+      "KC_MCTL"
+    ]
+  },
+  "KC_LAUNCHPAD": {
+    "label": "Launch",
+    "aliases": [
+      "KC_LPAD"
+    ]
+  },
+  "KC_MS_UP": {
+    "label": "M↑",
+    "aliases": [
+      "KC_MS_U",
+      "MS_UP"
+    ]
+  },
+  "KC_MS_DOWN": {
+    "label": "M↓",
+    "aliases": [
+      "KC_MS_D",
+      "MS_DOWN"
+    ]
+  },
+  "KC_MS_LEFT": {
+    "label": "M←",
+    "aliases": [
+      "KC_MS_L",
+      "MS_LEFT"
+    ]
+  },
+  "KC_MS_RIGHT": {
+    "label": "M→",
+    "aliases": [
+      "KC_MS_R",
+      "MS_RGHT"
+    ]
+  },
+  "KC_MS_BTN1": {
+    "label": "MB1",
+    "aliases": [
+      "KC_BTN1",
+      "MS_BTN1"
+    ]
+  },
+  "KC_MS_BTN2": {
+    "label": "MB2",
+    "aliases": [
+      "KC_BTN2",
+      "MS_BTN2"
+    ]
+  },
+  "KC_MS_BTN3": {
+    "label": "MB3",
+    "aliases": [
+      "KC_BTN3",
+      "MS_BTN3"
+    ]
+  },
+  "KC_MS_BTN4": {
+    "label": "MB4",
+    "aliases": [
+      "KC_BTN4",
+      "MS_BTN4"
+    ]
+  },
+  "KC_MS_BTN5": {
+    "label": "MB5",
+    "aliases": [
+      "KC_BTN5",
+      "MS_BTN5"
+    ]
+  },
+  "KC_MS_BTN6": {
+    "label": "MB6",
+    "aliases": [
+      "KC_BTN6",
+      "MS_BTN6"
+    ]
+  },
+  "KC_MS_BTN7": {
+    "label": "MB7",
+    "aliases": [
+      "KC_BTN7",
+      "MS_BTN7"
+    ]
+  },
+  "KC_MS_BTN8": {
+    "label": "MB8",
+    "aliases": [
+      "KC_BTN8",
+      "MS_BTN8"
+    ]
+  },
+  "KC_MS_WH_UP": {
+    "label": "Wh↑",
+    "aliases": [
+      "KC_WH_U",
+      "MS_WHLU"
+    ]
+  },
+  "KC_MS_WH_DOWN": {
+    "label": "Wh↓",
+    "aliases": [
+      "KC_WH_D",
+      "MS_WHLD"
+    ]
+  },
+  "KC_MS_WH_LEFT": {
+    "label": "Wh←",
+    "aliases": [
+      "KC_WH_L",
+      "MS_WHLL"
+    ]
+  },
+  "KC_MS_WH_RIGHT": {
+    "label": "Wh→",
+    "aliases": [
+      "KC_WH_R",
+      "MS_WHLR"
+    ]
+  },
+  "KC_MS_ACCEL0": {
+    "label": "Acl0",
+    "aliases": [
+      "KC_ACL0",
+      "MS_ACL0"
+    ]
+  },
+  "KC_MS_ACCEL1": {
+    "label": "Acl1",
+    "aliases": [
+      "KC_ACL1",
+      "MS_ACL1"
+    ]
+  },
+  "KC_MS_ACCEL2": {
+    "label": "Acl2",
+    "aliases": [
+      "KC_ACL2",
+      "MS_ACL2"
+    ]
+  },
+  "KC_TILDE": {
+    "label": "~",
+    "aliases": [
+      "KC_TILD"
+    ]
+  },
+  "KC_EXCLAIM": {
+    "label": "!",
+    "aliases": [
+      "KC_EXLM"
+    ]
+  },
+  "KC_AT": {
+    "label": "@",
+    "aliases": []
+  },
+  "KC_HASH": {
+    "label": "#",
+    "aliases": []
+  },
+  "KC_DOLLAR": {
+    "label": "$",
+    "aliases": [
+      "KC_DLR"
+    ]
+  },
+  "KC_PERCENT": {
+    "label": "%",
+    "aliases": [
+      "KC_PERC"
+    ]
+  },
+  "KC_CIRCUMFLEX": {
+    "label": "^",
+    "aliases": [
+      "KC_CIRC"
+    ]
+  },
+  "KC_AMPERSAND": {
+    "label": "&",
+    "aliases": [
+      "KC_AMPR"
+    ]
+  },
+  "KC_ASTERISK": {
+    "label": "*",
+    "aliases": [
+      "KC_ASTR"
+    ]
+  },
+  "KC_LEFT_PAREN": {
+    "label": "(",
+    "aliases": [
+      "KC_LPRN"
+    ]
+  },
+  "KC_RIGHT_PAREN": {
+    "label": ")",
+    "aliases": [
+      "KC_RPRN"
+    ]
+  },
+  "KC_UNDERSCORE": {
+    "label": "_",
+    "aliases": [
+      "KC_UNDS"
+    ]
+  },
+  "KC_PLUS": {
+    "label": "+",
+    "aliases": []
+  },
+  "KC_LEFT_CURLY_BRACE": {
+    "label": "{",
+    "aliases": [
+      "KC_LCBR"
+    ]
+  },
+  "KC_RIGHT_CURLY_BRACE": {
+    "label": "}",
+    "aliases": [
+      "KC_RCBR"
+    ]
+  },
+  "KC_PIPE": {
+    "label": "|",
+    "aliases": []
+  },
+  "KC_COLON": {
+    "label": ":",
+    "aliases": [
+      "KC_COLN"
+    ]
+  },
+  "KC_DOUBLE_QUOTE": {
+    "label": "\"",
+    "aliases": [
+      "KC_DQUO",
+      "KC_DQT"
+    ]
+  },
+  "KC_LEFT_ANGLE_BRACKET": {
+    "label": "<",
+    "aliases": [
+      "KC_LABK",
+      "KC_LT"
+    ]
+  },
+  "KC_RIGHT_ANGLE_BRACKET": {
+    "label": ">",
+    "aliases": [
+      "KC_RABK",
+      "KC_GT"
+    ]
+  },
+  "KC_QUESTION": {
+    "label": "?",
+    "aliases": [
+      "KC_QUES"
+    ]
+  },
+  "KC_HYPR": {
+    "label": "Hyper",
+    "aliases": []
+  },
+  "KC_MEH": {
+    "label": "Meh",
+    "aliases": []
+  },
+  "QK_BOOTLOADER": {
+    "label": "Boot",
+    "aliases": [
+      "QK_BOOT"
+    ]
+  },
+  "QK_REBOOT": {
+    "label": "Reboot",
+    "aliases": [
+      "QK_RBT"
+    ]
+  },
+  "QK_DEBUG_TOGGLE": {
+    "label": "Debug",
+    "aliases": [
+      "DB_TOGG"
+    ]
+  },
+  "QK_CLEAR_EEPROM": {
+    "label": "EEClr",
+    "aliases": [
+      "EE_CLR"
+    ]
+  },
+  "QK_MAGIC_SWAP_CONTROL_CAPS_LOCK": {
+    "label": "SwCtCp",
+    "aliases": [
+      "CL_SWAP"
+    ]
+  },
+  "QK_REPEAT_KEY": {
+    "label": "Repeat",
+    "aliases": [
+      "QK_REP"
+    ]
+  },
+  "QK_ALT_REPEAT_KEY": {
+    "label": "AltRep",
+    "aliases": [
+      "QK_AREP"
+    ]
+  },
+  "QK_LEADER": {
+    "label": "Leader",
+    "aliases": [
+      "QK_LEAD"
+    ]
+  },
+  "QK_GRAVE_ESCAPE": {
+    "label": "Esc",
+    "aliases": [
+      "QK_GESC"
+    ]
+  },
+  "RGB_TOG": {
+    "label": "RGBTog",
+    "aliases": [
+      "QK_UNDERGLOW_TOGGLE",
+      "UG_TOGG"
+    ]
+  },
+  "RGB_MODE_FORWARD": {
+    "label": "RGBMod",
+    "aliases": [
+      "RGB_MOD",
+      "QK_UNDERGLOW_MODE_NEXT",
+      "UG_NEXT"
+    ]
+  },
+  "RGB_MODE_REVERSE": {
+    "label": "RGBRmd",
+    "aliases": [
+      "RGB_RMOD",
+      "QK_UNDERGLOW_MODE_PREVIOUS",
+      "UG_PREV"
+    ]
+  },
+  "RGB_HUI": {
+    "label": "RGB H+",
+    "aliases": [
+      "QK_UNDERGLOW_HUE_UP",
+      "UG_HUEU"
+    ]
+  },
+  "RGB_HUD": {
+    "label": "RGB H-",
+    "aliases": [
+      "QK_UNDERGLOW_HUE_DOWN",
+      "UG_HUED"
+    ]
+  },
+  "RGB_SAI": {
+    "label": "RGB S+",
+    "aliases": [
+      "QK_UNDERGLOW_SATURATION_UP",
+      "UG_SATU"
+    ]
+  },
+  "RGB_SAD": {
+    "label": "RGB S-",
+    "aliases": [
+      "QK_UNDERGLOW_SATURATION_DOWN",
+      "UG_SATD"
+    ]
+  },
+  "RGB_VAI": {
+    "label": "RGB V+",
+    "aliases": [
+      "QK_UNDERGLOW_VALUE_UP",
+      "UG_VALU"
+    ]
+  },
+  "RGB_VAD": {
+    "label": "RGB V-",
+    "aliases": [
+      "QK_UNDERGLOW_VALUE_DOWN",
+      "UG_VALD"
+    ]
+  },
+  "RGB_SPI": {
+    "label": "RGBSp+",
+    "aliases": [
+      "QK_UNDERGLOW_SPEED_UP",
+      "UG_SPDU"
+    ]
+  },
+  "RGB_SPD": {
+    "label": "RGBSp-",
+    "aliases": [
+      "QK_UNDERGLOW_SPEED_DOWN",
+      "UG_SPDD"
+    ]
+  },
+  "BL_ON": {
+    "label": "BL On",
+    "aliases": []
+  },
+  "BL_OFF": {
+    "label": "BL Off",
+    "aliases": []
+  },
+  "BL_TOGG": {
+    "label": "BL Tog",
+    "aliases": []
+  },
+  "BL_DOWN": {
+    "label": "BL-",
+    "aliases": []
+  },
+  "BL_UP": {
+    "label": "BL+",
+    "aliases": []
+  },
+  "BL_STEP": {
+    "label": "BL Stp",
+    "aliases": []
+  },
+  "BL_BRTG": {
+    "label": "BL Brt",
+    "aliases": []
+  },
+  "AU_ON": {
+    "label": "Au On",
+    "aliases": []
+  },
+  "AU_OFF": {
+    "label": "Au Off",
+    "aliases": []
+  },
+  "AU_TOGG": {
+    "label": "Au Tog",
+    "aliases": []
+  },
+  "CK_TOGG": {
+    "label": "Click",
+    "aliases": []
+  },
+  "NK_ON": {
+    "label": "NKRO+",
+    "aliases": []
+  },
+  "NK_OFF": {
+    "label": "NKRO-",
+    "aliases": []
+  },
+  "NK_TOGG": {
+    "label": "NKRO",
+    "aliases": []
+  },
+  "GU_ON": {
+    "label": "Gui On",
+    "aliases": [
+      "GUI_ON"
+    ]
+  },
+  "GU_OFF": {
+    "label": "Gui Of",
+    "aliases": [
+      "GUI_OFF"
+    ]
+  },
+  "GU_TOGG": {
+    "label": "GuiTog",
+    "aliases": [
+      "GUI_TOG"
+    ]
+  },
+  "QK_RGB_MATRIX_ON": {
+    "label": "RM On",
+    "aliases": [
+      "RM_ON"
+    ]
+  },
+  "QK_RGB_MATRIX_OFF": {
+    "label": "RM Off",
+    "aliases": [
+      "RM_OFF"
+    ]
+  },
+  "QK_RGB_MATRIX_TOGGLE": {
+    "label": "RM Tog",
+    "aliases": [
+      "RM_TOGG"
+    ]
+  },
+  "QK_RGB_MATRIX_MODE_NEXT": {
+    "label": "RM Mod",
+    "aliases": [
+      "RM_NEXT"
+    ]
+  },
+  "QK_RGB_MATRIX_MODE_PREVIOUS": {
+    "label": "RM Rmd",
+    "aliases": [
+      "RM_PREV"
+    ]
+  },
+  "QK_RGB_MATRIX_HUE_UP": {
+    "label": "RM H+",
+    "aliases": [
+      "RM_HUEU"
+    ]
+  },
+  "QK_RGB_MATRIX_HUE_DOWN": {
+    "label": "RM H-",
+    "aliases": [
+      "RM_HUED"
+    ]
+  },
+  "QK_RGB_MATRIX_SATURATION_UP": {
+    "label": "RM S+",
+    "aliases": [
+      "RM_SATU"
+    ]
+  },
+  "QK_RGB_MATRIX_SATURATION_DOWN": {
+    "label": "RM S-",
+    "aliases": [
+      "RM_SATD"
+    ]
+  },
+  "QK_RGB_MATRIX_VALUE_UP": {
+    "label": "RM V+",
+    "aliases": [
+      "RM_VALU"
+    ]
+  },
+  "QK_RGB_MATRIX_VALUE_DOWN": {
+    "label": "RM V-",
+    "aliases": [
+      "RM_VALD"
+    ]
+  },
+  "QK_RGB_MATRIX_SPEED_UP": {
+    "label": "RM Sp+",
+    "aliases": [
+      "RM_SPDU"
+    ]
+  },
+  "QK_RGB_MATRIX_SPEED_DOWN": {
+    "label": "RM Sp-",
+    "aliases": [
+      "RM_SPDD"
+    ]
+  },
+  "QK_AUDIO_VOICE_NEXT": {
+    "label": "Au Nxt",
+    "aliases": [
+      "AU_NEXT"
+    ]
+  },
+  "QK_AUDIO_VOICE_PREVIOUS": {
+    "label": "Au Prv",
+    "aliases": [
+      "AU_PREV"
+    ]
+  },
+  "QK_MUSIC_ON": {
+    "label": "Mu On",
+    "aliases": [
+      "MU_ON"
+    ]
+  },
+  "QK_MUSIC_OFF": {
+    "label": "Mu Off",
+    "aliases": [
+      "MU_OFF"
+    ]
+  },
+  "QK_MUSIC_TOGGLE": {
+    "label": "Mu Tog",
+    "aliases": [
+      "MU_TOGG"
+    ]
+  },
+  "QK_MUSIC_MODE_NEXT": {
+    "label": "Mu Nxt",
+    "aliases": [
+      "MU_NEXT"
+    ]
+  },
+  "QK_AUDIO_CLICKY_ON": {
+    "label": "Clk On",
+    "aliases": [
+      "CK_ON"
+    ]
+  },
+  "QK_AUDIO_CLICKY_OFF": {
+    "label": "Clk Of",
+    "aliases": [
+      "CK_OFF"
+    ]
+  },
+  "QK_AUDIO_CLICKY_UP": {
+    "label": "Clk+",
+    "aliases": [
+      "CK_UP"
+    ]
+  },
+  "QK_AUDIO_CLICKY_DOWN": {
+    "label": "Clk-",
+    "aliases": [
+      "CK_DOWN"
+    ]
+  },
+  "QK_AUDIO_CLICKY_RESET": {
+    "label": "ClkRst",
+    "aliases": [
+      "CK_RST"
+    ]
+  },
+  "QK_CAPS_WORD_TOGGLE": {
+    "label": "CapsWd",
+    "aliases": [
+      "CW_TOGG"
+    ]
+  },
+  "QK_LAYER_LOCK": {
+    "label": "LyrLck",
+    "aliases": [
+      "QK_LLCK"
+    ]
+  },
+  "QK_BLUETOOTH_PROFILE1": {
+    "label": "BT1",
+    "aliases": [
+      "BT_PRF1"
+    ]
+  },
+  "QK_BLUETOOTH_PROFILE2": {
+    "label": "BT2",
+    "aliases": [
+      "BT_PRF2"
+    ]
+  },
+  "QK_BLUETOOTH_PROFILE3": {
+    "label": "BT3",
+    "aliases": [
+      "BT_PRF3"
+    ]
+  },
+  "QK_BLUETOOTH_PROFILE4": {
+    "label": "BT4",
+    "aliases": [
+      "BT_PRF4"
+    ]
+  },
+  "QK_BLUETOOTH_PROFILE5": {
+    "label": "BT5",
+    "aliases": [
+      "BT_PRF5"
+    ]
+  },
+  "QK_BLUETOOTH_UNPAIR": {
+    "label": "BTUnpr",
+    "aliases": [
+      "BT_UNPR"
+    ]
+  },
+  "QK_BLUETOOTH_PROFILE_NEXT": {
+    "label": "BT Nxt",
+    "aliases": [
+      "BT_NEXT"
+    ]
+  },
+  "QK_BLUETOOTH_PROFILE_PREV": {
+    "label": "BT Prv",
+    "aliases": [
+      "BT_PREV"
+    ]
+  },
+  "QK_OUTPUT_AUTO": {
+    "label": "OutAut",
+    "aliases": [
+      "OU_AUTO"
+    ]
+  },
+  "QK_OUTPUT_USB": {
+    "label": "OutUSB",
+    "aliases": [
+      "OU_USB"
+    ]
+  },
+  "QK_OUTPUT_BLUETOOTH": {
+    "label": "OutBT",
+    "aliases": [
+      "OU_BT"
+    ]
+  },
+  "QK_OUTPUT_2P4GHZ": {
+    "label": "Out2.4",
+    "aliases": [
+      "OU_2P4G"
+    ]
+  },
+  "QK_OUTPUT_NEXT": {
+    "label": "OutNxt",
+    "aliases": [
+      "OU_NEXT"
+    ]
+  },
+  "QK_OUTPUT_PREV": {
+    "label": "OutPrv",
+    "aliases": [
+      "OU_PREV"
+    ]
+  },
+  "QK_OUTPUT_NONE": {
+    "label": "OutNon",
+    "aliases": [
+      "OU_NONE"
+    ]
+  },
+  "QK_AUTOCORRECT_ON": {
+    "label": "AC On",
+    "aliases": [
+      "AC_ON"
+    ]
+  },
+  "QK_AUTOCORRECT_OFF": {
+    "label": "AC Off",
+    "aliases": [
+      "AC_OFF"
+    ]
+  },
+  "QK_AUTOCORRECT_TOGGLE": {
+    "label": "AC Tog",
+    "aliases": [
+      "AC_TOGG"
+    ]
+  },
+  "QK_AUTO_SHIFT_ON": {
+    "label": "AS On",
+    "aliases": [
+      "AS_ON"
+    ]
+  },
+  "QK_AUTO_SHIFT_OFF": {
+    "label": "AS Off",
+    "aliases": [
+      "AS_OFF"
+    ]
+  },
+  "QK_AUTO_SHIFT_TOGGLE": {
+    "label": "AS Tog",
+    "aliases": [
+      "AS_TOGG"
+    ]
+  },
+  "QK_AUTO_SHIFT_UP": {
+    "label": "AS Up",
+    "aliases": [
+      "AS_UP"
+    ]
+  },
+  "QK_AUTO_SHIFT_DOWN": {
+    "label": "AS Dn",
+    "aliases": [
+      "AS_DOWN"
+    ]
+  },
+  "QK_AUTO_SHIFT_REPORT": {
+    "label": "AS Rpt",
+    "aliases": [
+      "AS_RPT"
+    ]
+  },
+  "QK_LED_MATRIX_ON": {
+    "label": "LM On",
+    "aliases": [
+      "LM_ON"
+    ]
+  },
+  "QK_LED_MATRIX_OFF": {
+    "label": "LM Off",
+    "aliases": [
+      "LM_OFF"
+    ]
+  },
+  "QK_LED_MATRIX_TOGGLE": {
+    "label": "LM Tog",
+    "aliases": [
+      "LM_TOGG"
+    ]
+  },
+  "QK_LED_MATRIX_MODE_NEXT": {
+    "label": "LM Mod",
+    "aliases": [
+      "LM_NEXT"
+    ]
+  },
+  "QK_LED_MATRIX_MODE_PREVIOUS": {
+    "label": "LM Rmd",
+    "aliases": [
+      "LM_PREV"
+    ]
+  },
+  "QK_LED_MATRIX_BRIGHTNESS_UP": {
+    "label": "LM Br+",
+    "aliases": [
+      "LM_BRIU"
+    ]
+  },
+  "QK_LED_MATRIX_BRIGHTNESS_DOWN": {
+    "label": "LM Br-",
+    "aliases": [
+      "LM_BRID"
+    ]
+  },
+  "QK_LED_MATRIX_SPEED_UP": {
+    "label": "LM Sp+",
+    "aliases": [
+      "LM_SPDU"
+    ]
+  },
+  "QK_LED_MATRIX_SPEED_DOWN": {
+    "label": "LM Sp-",
+    "aliases": [
+      "LM_SPDD"
+    ]
+  },
+  "QK_KEY_OVERRIDE_ON": {
+    "label": "KO On",
+    "aliases": [
+      "KO_ON"
+    ]
+  },
+  "QK_KEY_OVERRIDE_OFF": {
+    "label": "KO Off",
+    "aliases": [
+      "KO_OFF"
+    ]
+  },
+  "QK_KEY_OVERRIDE_TOGGLE": {
+    "label": "KO Tog",
+    "aliases": [
+      "KO_TOGG"
+    ]
+  },
+  "QK_MAGIC_SWAP_GRAVE_ESC": {
+    "label": "GE Swp",
+    "aliases": [
+      "GE_SWAP"
+    ]
+  },
+  "QK_MAGIC_UNSWAP_GRAVE_ESC": {
+    "label": "GE Nrm",
+    "aliases": [
+      "GE_NORM"
+    ]
+  },
+  "QK_MAGIC_CAPS_LOCK_AS_CONTROL_ON": {
+    "label": "CL Ctl",
+    "aliases": [
+      "CL_CTRL"
+    ]
+  },
+  "QK_MAGIC_CAPS_LOCK_AS_CONTROL_OFF": {
+    "label": "CL Cap",
+    "aliases": [
+      "CL_CAPS"
+    ]
+  },
+  "QK_MAGIC_UNSWAP_CONTROL_CAPS_LOCK": {
+    "label": "CL Nrm",
+    "aliases": [
+      "CL_NORM"
+    ]
+  },
+  "QK_MAGIC_TOGGLE_CONTROL_CAPS_LOCK": {
+    "label": "CL Tog",
+    "aliases": [
+      "CL_TOGG"
+    ]
+  },
+  "QK_MAGIC_SWAP_ALT_GUI": {
+    "label": "AGSwap",
+    "aliases": [
+      "AG_SWAP"
+    ]
+  },
+  "QK_MAGIC_UNSWAP_ALT_GUI": {
+    "label": "AGNorm",
+    "aliases": [
+      "AG_NORM"
+    ]
+  },
+  "QK_MAGIC_TOGGLE_ALT_GUI": {
+    "label": "AGTog",
+    "aliases": [
+      "AG_TOGG"
+    ]
+  },
+  "QK_MAGIC_SWAP_CTL_GUI": {
+    "label": "CGSwap",
+    "aliases": [
+      "CG_SWAP"
+    ]
+  },
+  "QK_MAGIC_UNSWAP_CTL_GUI": {
+    "label": "CGNorm",
+    "aliases": [
+      "CG_NORM"
+    ]
+  },
+  "QK_MAGIC_TOGGLE_CTL_GUI": {
+    "label": "CGTog",
+    "aliases": [
+      "CG_TOGG"
+    ]
+  },
+  "JP_0": {
+    "label": "0",
+    "aliases": []
+  },
+  "JP_1": {
+    "label": "1",
+    "aliases": []
+  },
+  "JP_2": {
+    "label": "2",
+    "aliases": []
+  },
+  "JP_3": {
+    "label": "3",
+    "aliases": []
+  },
+  "JP_4": {
+    "label": "4",
+    "aliases": []
+  },
+  "JP_5": {
+    "label": "5",
+    "aliases": []
+  },
+  "JP_6": {
+    "label": "6",
+    "aliases": []
+  },
+  "JP_7": {
+    "label": "7",
+    "aliases": []
+  },
+  "JP_8": {
+    "label": "8",
+    "aliases": []
+  },
+  "JP_9": {
+    "label": "9",
+    "aliases": []
+  },
+  "JP_A": {
+    "label": "A",
+    "aliases": []
+  },
+  "JP_AMPR": {
+    "label": "&",
+    "aliases": []
+  },
+  "JP_ASTR": {
+    "label": "*",
+    "aliases": []
+  },
+  "JP_AT": {
+    "label": "@",
+    "aliases": []
+  },
+  "JP_B": {
+    "label": "B",
+    "aliases": []
+  },
+  "JP_BSLS": {
+    "label": "\\",
+    "aliases": []
+  },
+  "JP_C": {
+    "label": "C",
+    "aliases": []
+  },
+  "JP_CAPS": {
+    "label": "Caps",
+    "aliases": []
+  },
+  "JP_CIRC": {
+    "label": "^",
+    "aliases": []
+  },
+  "JP_COLN": {
+    "label": ":",
+    "aliases": []
+  },
+  "JP_COMM": {
+    "label": ",",
+    "aliases": []
+  },
+  "JP_D": {
+    "label": "D",
+    "aliases": []
+  },
+  "JP_DLR": {
+    "label": "$",
+    "aliases": []
+  },
+  "JP_DOT": {
+    "label": ".",
+    "aliases": []
+  },
+  "JP_DQUO": {
+    "label": "\"",
+    "aliases": []
+  },
+  "JP_E": {
+    "label": "E",
+    "aliases": []
+  },
+  "JP_EISU": {
+    "label": "英数",
+    "aliases": []
+  },
+  "JP_EQL": {
+    "label": "=",
+    "aliases": []
+  },
+  "JP_EXLM": {
+    "label": "!",
+    "aliases": []
+  },
+  "JP_F": {
+    "label": "F",
+    "aliases": []
+  },
+  "JP_G": {
+    "label": "G",
+    "aliases": []
+  },
+  "JP_GRV": {
+    "label": "`",
+    "aliases": []
+  },
+  "JP_H": {
+    "label": "H",
+    "aliases": []
+  },
+  "JP_HASH": {
+    "label": "#",
+    "aliases": []
+  },
+  "JP_HENK": {
+    "label": "変換",
+    "aliases": []
+  },
+  "JP_I": {
+    "label": "I",
+    "aliases": []
+  },
+  "JP_J": {
+    "label": "J",
+    "aliases": []
+  },
+  "JP_K": {
+    "label": "K",
+    "aliases": []
+  },
+  "JP_KANA": {
+    "label": "かな",
+    "aliases": []
+  },
+  "JP_L": {
+    "label": "L",
+    "aliases": []
+  },
+  "JP_LABK": {
+    "label": "<",
+    "aliases": []
+  },
+  "JP_LBRC": {
+    "label": "[",
+    "aliases": []
+  },
+  "JP_LCBR": {
+    "label": "{",
+    "aliases": []
+  },
+  "JP_LPRN": {
+    "label": "(",
+    "aliases": []
+  },
+  "JP_M": {
+    "label": "M",
+    "aliases": []
+  },
+  "JP_MHEN": {
+    "label": "無変換",
+    "aliases": []
+  },
+  "JP_MINS": {
+    "label": "-",
+    "aliases": []
+  },
+  "JP_N": {
+    "label": "N",
+    "aliases": []
+  },
+  "JP_O": {
+    "label": "O",
+    "aliases": []
+  },
+  "JP_P": {
+    "label": "P",
+    "aliases": []
+  },
+  "JP_PERC": {
+    "label": "%",
+    "aliases": []
+  },
+  "JP_PIPE": {
+    "label": "|",
+    "aliases": []
+  },
+  "JP_PLUS": {
+    "label": "+",
+    "aliases": []
+  },
+  "JP_Q": {
+    "label": "Q",
+    "aliases": []
+  },
+  "JP_QUES": {
+    "label": "?",
+    "aliases": []
+  },
+  "JP_QUOT": {
+    "label": "'",
+    "aliases": []
+  },
+  "JP_R": {
+    "label": "R",
+    "aliases": []
+  },
+  "JP_RABK": {
+    "label": ">",
+    "aliases": []
+  },
+  "JP_RBRC": {
+    "label": "]",
+    "aliases": []
+  },
+  "JP_RCBR": {
+    "label": "}",
+    "aliases": []
+  },
+  "JP_RPRN": {
+    "label": ")",
+    "aliases": []
+  },
+  "JP_S": {
+    "label": "S",
+    "aliases": []
+  },
+  "JP_SCLN": {
+    "label": ";",
+    "aliases": []
+  },
+  "JP_SLSH": {
+    "label": "/",
+    "aliases": []
+  },
+  "JP_T": {
+    "label": "T",
+    "aliases": []
+  },
+  "JP_TILD": {
+    "label": "~",
+    "aliases": []
+  },
+  "JP_U": {
+    "label": "U",
+    "aliases": []
+  },
+  "JP_UNDS": {
+    "label": "_",
+    "aliases": []
+  },
+  "JP_V": {
+    "label": "V",
+    "aliases": []
+  },
+  "JP_W": {
+    "label": "W",
+    "aliases": []
+  },
+  "JP_X": {
+    "label": "X",
+    "aliases": []
+  },
+  "JP_Y": {
+    "label": "Y",
+    "aliases": []
+  },
+  "JP_YEN": {
+    "label": "¥",
+    "aliases": []
+  },
+  "JP_Z": {
+    "label": "Z",
+    "aliases": []
+  },
+  "JP_ZKHK": {
+    "label": "半/全",
+    "aliases": []
+  }
+}

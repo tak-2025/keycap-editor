@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "shapes": [
+    {
+      "id": "standard-1u",
+      "name": "標準キー（MX・OEM R3 相当）",
+      "description": "1U・MX・OEM R3 相当（底面 18.0mm 角、天面 13.0×14.3mm、高さ 11.9mm、円柱のディッシュ深さ 0.9mm）",
+      "file": "standard-1u.json"
+    }
+  ]
+}

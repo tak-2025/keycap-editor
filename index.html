@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keycap-public" content="1">
+  <title>Keycap Generator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%232563eb'/%3E%3Crect x='9' y='8' width='14' height='13' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/themes/light.css">
+  <link rel="stylesheet" href="css/themes/dark.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- ライブラリはすべて vendor/ の写し (CDN なし・ビルドなし。版は package.json、写すのは vendor/sync.mjs)。
+       形の生成 (js/engine/) は Web Worker でも動くように相対パスで読むので、ここに載せるのは画面側が使うものだけ。 -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/",
+      "opentype.js": "./vendor/opentype.js/opentype.mjs",
+      "fflate": "./vendor/fflate/fflate.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Keycap Generator</h1>
+    <button id="theme-toggle" type="button">☀ ライト</button>
+  </header>
+
+  <!-- 4段階の流れ。どの段階にも自由に行ける（強制ではない） -->
+  <nav id="steps" aria-label="作業の流れ">
+    <ol>
+      <li class="step" data-step="1"><button type="button" class="step-btn"><span class="step-num">1</span><span class="step-body"><span class="step-title">読み込み</span><span class="step-desc"></span></span></button></li>
+      <li class="step" data-step="2"><button type="button" class="step-btn"><span class="step-num">2</span><span class="step-body"><span class="step-title">キーを選ぶ</span><span class="step-desc"></span></span></button></li>
+      <li class="step" data-step="3"><button type="button" class="step-btn"><span class="step-num">3</span><span class="step-body"><span class="step-title">形を調整</span><span class="step-desc"></span></span></button></li>
+      <li class="step" data-step="4"><button type="button" class="step-btn"><span class="step-num">4</span><span class="step-body"><span class="step-title">出力</span><span class="step-desc"></span></span></button></li>
+    </ol>
+  </nav>
+
+  <div id="toolbar">
+    <div class="tool-group" id="group-load" role="group" aria-label="読み込み">
+      <span class="tool-group-label">読み込み</span>
+      <label class="btn" for="layout-file-input" title="ファイルを選んで読み込む（複数可）。KLE の JSON、Vial の vial.json と .vil、QMK の keymap.json、ZMK の *.dtsi と *.keymap。種類は自動で判別します。.vil は先に vial.json のレイアウトが必要">
+        ファイルを読み込む
+        <input type="file" id="layout-file-input" accept=".json,.dtsi,.dts,.keymap,.overlay,.vil" multiple hidden>
+      </label>
+      <button type="button" id="studio-btn" class="btn" aria-expanded="false" aria-controls="studio-usb-btn studio-ble-btn" title="ZMK のキーボードから、キーの配置とキーマップを直接読む（Chrome / Edge。ファームウェアを ZMK Studio 対応でビルドしておく）">キーボードから読む（ZMK）</button>
+      <button type="button" id="studio-usb-btn" class="btn btn-xs hidden" title="USB ケーブルでつないで読む（Web Serial）">USB</button>
+      <button type="button" id="studio-ble-btn" class="btn btn-xs hidden" title="Bluetooth でつないで読む（Web Bluetooth。実験的。つながらないときは USB で）">Bluetooth（実験的）</button>
+      <button type="button" id="studio-ble-all-btn" class="btn btn-xs hidden" title="Bluetooth の機器が一覧に出ないとき、周りのすべての Bluetooth 機器から選ぶ">一覧に出ないとき: すべての機器から選ぶ</button>
+      <span id="studio-reason" class="hint-text hidden" role="note"></span>
+      <select id="zmk-layout-select" class="select-compact hidden" aria-label="ZMKレイアウト選択"></select>
+      <select id="keymap-layer-select" class="select-compact hidden" aria-label="刻印に使うキーマップのレイヤー" title="刻印に使うキーマップのレイヤー"></select>
+      <button id="load-sample-btn" type="button" class="btn btn-primary" title="60% キーボードのサンプルを読み込む（初めてなら、まずここから）">サンプル</button>
+      <button id="wizard-btn" type="button" class="btn" title="選ぶだけで、順に聞きながら設定を進めます（読み込み → ピッチと形 → 刻印 → フォント）">対話モードで始める</button>
+      <button id="single-key-btn" type="button" class="btn" title="キーボードなしで、1U のキーを指定した個数だけ並べて作り始める（キーは足せる）">単キー作成</button>
+      <label class="btn" for="kcg-upload-input" title="保存したプロジェクトを開く（キーマップと設定をまとめて復元）">
+        プロジェクトを開く
+        <input type="file" id="kcg-upload-input" accept=".json" hidden>
+      </label>
+    </div>
+
+    <div id="pitch-group" class="tool-group pitch-group" role="group" aria-label="キーピッチ">
+      <span class="tool-group-label" title="キーボード全体のキー間隔 (1U の寸法)">ピッチ</span>
+      <button type="button" class="btn btn-xs pitch-chip" data-pitch="19.05" title="MX 標準 19.05mm">19.05 (MX)</button>
+      <button type="button" class="btn btn-xs pitch-chip" data-pitch="18">18</button>
+      <button type="button" class="btn btn-xs pitch-chip" data-pitch="17">17</button>
+      <label class="pitch-custom" title="カスタム (15〜20mm、0.05 刻み)">
+        カスタム
+        <input type="number" id="pitch-custom" class="num-input" min="15" max="20" step="0.05" aria-label="カスタムピッチ (mm)">
+        mm
+      </label>
+      <span id="pitch-error" class="pitch-error hidden" role="alert"></span>
+    </div>
+    <span id="layout-info"></span>
+  </div>
+
+  <main>
+    <!-- 左カラム上: 3D プレビュー -->
+    <section id="preview-section">
+      <div id="preview-header">
+        <span id="preview-title">3D プレビュー</span>
+        <span class="dim">ドラッグで回転 / スクロールでズーム</span>
+        <button id="kb-preview-btn" type="button" class="btn preview-header-btn" title="全キーの3Dモデルをキーボード配置で表示">全体 3D</button>
+      </div>
+      <div id="preview-container"></div>
+    </section>
+
+    <!-- 左カラム下: キーボードの 2D 図 (折りたためる) -->
+    <section id="layout-section">
+      <div id="layout-header">
+        <button type="button" id="layout-toggle" class="layout-toggle" aria-expanded="true" aria-controls="keyboard-canvas-wrapper" title="キーボードの 2D 図を開く / 閉じる">
+          <span class="layout-toggle-arrow" aria-hidden="true">▾</span>
+          <span id="layout-title">キーボードの 2D 図</span>
+        </button>
+        <span id="canvas-selection" class="dim" hidden></span>
+      </div>
+      <div id="canvas-tools" role="group" aria-label="キーの選択と増減">
+        <div class="canvas-tools-group" role="group" aria-label="選択">
+          <button type="button" id="select-all-btn" class="btn btn-xs" disabled title="図のキーをすべて選ぶ">全キーを選択</button>
+          <button type="button" id="select-none-btn" class="btn btn-xs" disabled title="選んでいるキーをすべて外す">選択解除</button>
+          <button type="button" id="apply-all-top-btn" class="btn btn-xs" disabled title="右のパネルの今の設定を、全キーに適用する（刻印の文字・ホーミング・mm の寸法はキーごとのまま）">今の設定を全キーに適用</button>
+        </div>
+        <span class="canvas-tools-sep" aria-hidden="true"></span>
+        <div class="canvas-tools-group" role="group" aria-label="キーの増減">
+          <select id="add-key-size" class="select-compact" aria-label="足すキーの大きさ (U)" title="足すキーの大きさ">
+            <option value="1">1U</option><option value="1.25">1.25U</option><option value="1.5">1.5U</option>
+            <option value="1.75">1.75U</option><option value="2">2U</option><option value="2.25">2.25U</option>
+            <option value="2.75">2.75U</option><option value="6.25">6.25U</option>
+          </select>
+          <button type="button" id="add-key-btn" class="btn btn-xs" title="選んだ大きさのキーを、いちばん右に足す（刻印の文字は空。選んでいるキーの形の設定を引き継ぐ）">キーを足す</button>
+          <button type="button" id="remove-key-btn" class="btn btn-xs" disabled title="選んでいるキーを消す（図から外れるだけで、ほかのキーは変わらない）">選んだキーを消す</button>
+        </div>
+        <span class="canvas-tools-sep" aria-hidden="true"></span>
+        <div class="canvas-tools-group tool-count-group">
+          <label class="tool-count" title="選んでいるキーを、出力で何個並べるか（1〜200）。形の設定ではないので、全キーへの適用には含まれない。Shift / Ctrl + クリックで複数のキーを選べる">出力個数
+            <input type="number" id="key-count-input" class="num-input" min="1" max="200" step="1" value="1" disabled aria-label="選んだキーの出力個数">
+          </label>
+        </div>
+      </div>
+      <div id="keyboard-canvas-wrapper">
+        <canvas id="keyboard-canvas"></canvas>
+        <div id="canvas-hint">
+          <p class="hint-title">キーボードを読み込んでください</p>
+          <div class="hint-actions">
+            <button type="button" id="hint-wizard-btn" class="btn" title="選ぶだけで、順に聞きながら設定を進めます">対話モードで始める</button>
+            <button type="button" id="hint-sample-btn" class="btn btn-primary">サンプルで試す</button>
+            <button type="button" id="hint-single-btn" class="btn" title="キーボードなしで、1U のキーを指定した個数だけ並べて作り始める">単キー作成</button>
+            <label class="btn" for="layout-file-input" title="KLE の JSON、vial.json、.vil、QMK の keymap.json、ZMK の *.dtsi / *.keymap（複数可）">ファイルを読み込む（KLE / ZMK / Vial / QMK）</label>
+          </div>
+          <p class="hint-sub">ここにファイルをドラッグ＆ドロップしても読み込めます</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右カラム: パラメータ & 操作 -->
+    <aside id="param-section">
+      <div id="selection-info">
+        <span class="sel-text"><strong>選択中:</strong> <span id="selected-key-label">なし</span></span>
+        <button type="button" id="apply-all-btn" class="btn btn-secondary btn-xs" title="いま右に出ている設定を、全キーに配ります">全キーに適用</button>
+      </div>
+      <p id="no-selection-hint" class="hint-text" hidden>下の図でキーをクリックするか、［全キーを選択］を押すと調整できます。</p>
+
+      <nav id="param-section-palette" class="section-palette" aria-label="編集する項目のパレット切り替え">
+        <button type="button" class="section-pal-btn active" data-sec="all" aria-pressed="true" title="すべての設定欄を表示">すべて</button>
+        <button type="button" class="section-pal-btn" data-sec="shape" aria-pressed="false" title="外形・高さ・厚みを編集">基本形状</button>
+        <button type="button" class="section-pal-btn" data-sec="dish" aria-pressed="false" title="天面の凹み・膨らみを編集">天面(凹/凸)</button>
+        <button type="button" class="section-pal-btn" data-sec="size" aria-pressed="false" title="クリアランス・上面幅・mm寸法を編集">サイズ</button>
+        <button type="button" class="section-pal-btn" data-sec="tilt" aria-pressed="false" title="前後・左右の傾斜とエッジRを編集">傾斜</button>
+        <button type="button" class="section-pal-btn" data-sec="homing" aria-pressed="false" title="F/Jキーの突起・横棒を編集">ホーミング</button>
+        <button type="button" class="section-pal-btn" data-sec="step" aria-pressed="false" title="二段キャップ・マルカンを編集">二段・輪</button>
+        <button type="button" class="section-pal-btn" data-sec="legend" aria-pressed="false" title="文字・画像・SVGの刻印を編集">刻印・画像</button>
+        <button type="button" class="section-pal-btn" data-sec="color" aria-pressed="false" title="本体・刻印・画像のカラーパレットと色数を一括編集">色・パレット</button>
+        <button type="button" class="section-pal-btn" data-sec="other" aria-pressed="false" title="コピー・グループ連動・ステムとプリンタを編集">連動・ステム</button>
+      </nav>
+      <form id="param-form" data-sec="all">
+        <details id="cap-shape-details" class="advanced" data-persist open>
+          <summary>キャップ形状</summary>
+          <div class="advanced-body needs-sel">
+        <div id="dim-diagram" class="dim-diagram" aria-label="寸法の説明図">
+          <svg viewBox="-24 2 324 162" role="img" aria-label="キーキャップの断面図">
+            <g class="dim-shape">
+              <polygon class="dim-body" points="30,120 210,120 185,30 55,30"/>
+              <polygon class="dim-hollow" points="42,120 198,120 175,44 65,44"/>
+            </g>
+            <text class="dim-note" x="120" y="86" text-anchor="middle">断面</text>
+            <g data-dim="height"><line x1="14" y1="30" x2="14" y2="120"/><line x1="10" y1="30" x2="20" y2="30"/><line x1="10" y1="120" x2="20" y2="120"/><text x="6" y="80" text-anchor="end">高さ</text></g>
+            <g data-dim="top-thickness"><line x1="198" y1="30" x2="198" y2="44"/><line x1="192" y1="30" x2="204" y2="30"/><line x1="192" y1="44" x2="204" y2="44"/><text x="208" y="41">天面の厚み</text></g>
+            <g data-dim="wall"><line x1="198" y1="104" x2="210" y2="104"/><line x1="198" y1="99" x2="198" y2="109"/><line x1="210" y1="99" x2="210" y2="109"/><text x="216" y="108">側壁の厚み</text></g>
+            <g data-dim="top-w"><line x1="55" y1="18" x2="185" y2="18"/><line x1="55" y1="13" x2="55" y2="23"/><line x1="185" y1="13" x2="185" y2="23"/><text x="120" y="11" text-anchor="middle">上面の幅</text></g>
+            <g data-dim="bottom-w"><line x1="30" y1="140" x2="210" y2="140"/><line x1="30" y1="135" x2="30" y2="145"/><line x1="210" y1="135" x2="210" y2="145"/><text x="120" y="157" text-anchor="middle">底面の幅</text></g>
+          </svg>
+          <svg viewBox="0 4 230 160" role="img" aria-label="キーキャップを上から見た図">
+            <rect class="dim-cell" x="10" y="10" width="130" height="130"/>
+            <path data-dim="clearance" class="dim-fillable" fill-rule="evenodd" d="M10,10 H140 V140 H10 Z M20,20 V130 H130 V20 Z"/>
+            <rect data-dim="bottom-w bottom-d" class="dim-outline" x="20" y="20" width="110" height="110"/>
+            <rect data-dim="top-w top-d" class="dim-outline" x="38" y="44" width="74" height="62"/>
+            <g data-dim="bottom-d"><line x1="150" y1="20" x2="150" y2="130"/><line x1="145" y1="20" x2="155" y2="20"/><line x1="145" y1="130" x2="155" y2="130"/><text x="168" y="75" text-anchor="middle" transform="rotate(90 168 75)">底面の奥行き</text></g>
+            <g data-dim="top-d"><line x1="192" y1="44" x2="192" y2="106"/><line x1="187" y1="44" x2="197" y2="44"/><line x1="187" y1="106" x2="197" y2="106"/><text x="210" y="75" text-anchor="middle" transform="rotate(90 210 75)">上面の奥行き</text></g>
+            <text class="dim-note" x="75" y="81" text-anchor="middle">上面</text>
+            <text class="dim-note" x="75" y="36" text-anchor="middle">底面</text>
+            <text class="dim-note" x="75" y="157" text-anchor="middle">点線=1U</text>
+          </svg>
+        </div>
+          <label>外形 (上から見た形)</label>
+          <div class="radio-group wrap">
+            <label><input type="radio" name="outline-shape" value="rect" checked> 四角</label>
+            <label><input type="radio" name="outline-shape" value="round"> 丸</label>
+            <label><input type="radio" name="outline-shape" value="polygon"> 多角形</label>
+            <label><input type="radio" name="outline-shape" value="star"> 星</label>
+          </div>
+          <div id="round-style-group" hidden>
+            <label>丸の形 (幅と奥行きが違うとき)</label>
+            <div class="radio-group wrap">
+              <label><input type="radio" name="round-style" value="stadium" checked> 長円</label>
+              <label><input type="radio" name="round-style" value="ellipse"> 楕円</label>
+            </div>
+          </div>
+          <label id="outline-sides-label" hidden>
+            辺の数 / 星の頂点の数
+            <div class="slider-row">
+              <input type="range" id="outline-sides" min="3" max="12" step="1" value="6">
+              <output for="outline-sides" id="outline-sides-val">6</output>
+            </div>
+          </label>
+          <label id="outline-star-ratio-label" hidden>
+            星のくぼみ (内側の半径 ÷ 外側の半径)
+            <div class="slider-row">
+              <input type="range" id="outline-star-ratio" min="0.3" max="0.8" step="0.05" value="0.5">
+              <output for="outline-star-ratio" id="outline-star-ratio-val">0.50</output>
+            </div>
+          </label>
+          <p id="outline-note" class="hint-text" hidden>底面・上面の大きさは、この形の外接の四角です。丸は側面の R が効きません。二段のときは台座の形で、上段の形も合わせてください。</p>
+
+          <label data-dim="height">
+            高さ (mm)
+            <div class="slider-row">
+              <input type="range" id="cap-height" min="2" max="15" step="0.1" value="5">
+              <output for="cap-height" id="cap-height-val">5.0</output>
+            </div>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-xs cap-height-preset-btn" data-h="5.6" title="Low 5.60mm">Low</button>
+            <button type="button" class="btn btn-xs cap-height-preset-btn" data-h="7.2" title="Mid 7.20mm">Mid</button>
+            <button type="button" class="btn btn-xs cap-height-preset-btn" data-h="9" title="High 9.00mm">High</button>
+          </div>
+
+          <label data-dim="top-thickness">
+            天面厚み (mm)
+            <div class="slider-row">
+              <input type="range" id="top-thickness" min="0.8" max="15" step="0.1" value="1.5">
+              <output for="top-thickness" id="top-thickness-val">1.5</output>
+            </div>
+          </label>
+
+          <label data-dim="wall">
+            側壁厚み (mm)
+            <div class="slider-row">
+              <input type="range" id="wall-thickness" min="0.8" max="3" step="0.1" value="1.2">
+              <output for="wall-thickness" id="wall-thickness-val">1.2</output>
+            </div>
+          </label>
+
+
+          
+          <details id="dish-details" class="advanced" data-persist open>
+            <summary>天面の形</summary>
+            <div class="advanced-body">
+
+          <label>形</label>
+          <div class="radio-group wrap">
+            <label><input type="radio" name="dish-form" value="flat" checked> フラット</label>
+            <label><input type="radio" name="dish-form" value="concave"> ディッシュ (凹)</label>
+            <label><input type="radio" name="dish-form" value="convex"> コンベックス (凸)</label>
+          </div>
+
+          <div id="dish-section-group">
+            <label>断面</label>
+            <div class="radio-group">
+              <label><input type="radio" name="dish-section" value="spherical" checked> 球面</label>
+              <label><input type="radio" name="dish-section" value="cylindrical"> 円柱</label>
+            </div>
+          </div>
+
+          <div id="dish-axis-group" hidden>
+            <label>円柱の向き</label>
+            <div class="radio-group">
+              <label><input type="radio" name="dish-axis" value="x"> 左右に通す</label>
+              <label><input type="radio" name="dish-axis" value="y" checked> 前後に通す</label>
+            </div>
+          </div>
+
+          <label id="dish-depth-label">
+            深さ (mm)
+            <div class="slider-row">
+              <input type="range" id="dish-depth" min="0.1" max="3" step="0.1" value="0.5">
+              <output for="dish-depth" id="dish-depth-val">0.5</output>
+            </div>
+          </label>
+
+          <label id="convex-height-label">
+            高さ (mm) — 天面から盛る
+            <div class="slider-row">
+              <input type="range" id="convex-height" min="0.2" max="1" step="0.1" value="0.5">
+              <output for="convex-height" id="convex-height-val">0.5</output>
+            </div>
+          </label>
+
+          <label id="dish-radius-label">
+            大きさ — 上面の % (凸は 100% まで)
+            <div class="slider-row">
+              <input type="range" id="dish-radius-pct" min="20" max="120" step="5" value="90">
+              <output for="dish-radius-pct" id="dish-radius-pct-val">90%</output>
+            </div>
+          </label>
+            </div>
+          </details>
+          <details id="size-details" class="advanced" data-persist>
+            <summary>大きさの指定</summary>
+            <div class="advanced-body">
+          <p class="hint-text">底面・上面の大きさを、どちらか一方の方法で指定します（キーピッチ <span class="pitch-now">19.05</span>mm × U が基準）。</p>
+          <div class="radio-group wrap" id="size-mode-group">
+            <label><input type="radio" name="size-mode" value="clearance" checked> クリアランスで指定</label>
+            <label><input type="radio" name="size-mode" value="mm"> mm で直接指定</label>
+          </div>
+
+          <div id="size-clearance-group" class="size-group">
+            <label data-dim="clearance">
+              底面クリアランス (mm) <span class="hint-text">1U=キーピッチ（<span class="pitch-now">19.05</span>mm）からの差</span>
+              <div class="legend-row">
+                <input type="number" id="bottom-clearance-mm" min="0" max="5" step="0.05" value="1.55"
+                       class="num-input">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-xs clearance-preset-btn" data-clearance="0.55" data-label="狭め"></button>
+                <button type="button" class="btn btn-xs clearance-preset-btn" data-clearance="1.55" data-label="標準"></button>
+                <button type="button" class="btn btn-xs clearance-preset-btn" data-clearance="2.55" data-label="広め"></button>
+              </div>
+            </label>
+
+            <label data-dim="top-w">
+              上面幅 (U) <span class="hint-text">空欄=底面と同じ。小さくすると台形</span>
+              <div class="legend-row">
+                <input type="number" id="top-width-u" min="0.5" max="8" step="0.05"
+                       placeholder="例: 0.9" class="num-input">
+                <button type="button" id="top-width-clear-btn" class="btn btn-xs">クリア</button>
+              </div>
+            </label>
+
+            <label data-dim="top-d">
+              上面奥行き (U) <span class="hint-text">空欄=底面と同じ</span>
+              <div class="legend-row">
+                <input type="number" id="top-depth-u" min="0.5" max="8" step="0.05"
+                       placeholder="例: 0.9" class="num-input">
+                <button type="button" id="top-depth-clear-btn" class="btn btn-xs">クリア</button>
+              </div>
+            </label>
+          </div>
+
+          <div id="size-mm-group" class="size-group" hidden>
+            <label data-dim="bottom-w">
+              底面 幅 (mm)
+              <div class="legend-row">
+                <input type="number" id="bottom-w-mm" min="3" max="300" step="any"
+                       placeholder="自動" class="num-input">
+                <button type="button" id="bottom-w-mm-clear-btn" class="btn btn-xs">クリア</button>
+              </div>
+            </label>
+
+            <label data-dim="bottom-d">
+              底面 奥行き (mm)
+              <div class="legend-row">
+                <input type="number" id="bottom-d-mm" min="3" max="300" step="any"
+                       placeholder="自動" class="num-input">
+                <button type="button" id="bottom-d-mm-clear-btn" class="btn btn-xs">クリア</button>
+              </div>
+            </label>
+
+            <label data-dim="top-w">
+              上面 幅 (mm) <span class="hint-text">底面より小さくすると台形型</span>
+              <div class="legend-row">
+                <input type="number" id="top-w-mm" min="3" max="300" step="any"
+                       placeholder="自動 (=底面)" class="num-input">
+                <button type="button" id="top-w-mm-clear-btn" class="btn btn-xs">クリア</button>
+              </div>
+            </label>
+
+            <label data-dim="top-d">
+              上面 奥行き (mm)
+              <div class="legend-row">
+                <input type="number" id="top-d-mm" min="3" max="300" step="any"
+                       placeholder="自動 (=底面)" class="num-input">
+                <button type="button" id="top-d-mm-clear-btn" class="btn btn-xs">クリア</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="top-inset-block">
+            <p class="hint-text">上面（天面）の指定方法。「辺ごとに指定」にすると、左・右・奥・手前を別々の量だけ底面から内側へすぼめられます（片側だけ傾斜がきつい形）。</p>
+            <div class="radio-group wrap" id="top-inset-mode-group">
+              <label><input type="radio" name="top-inset-mode" value="size" checked> 幅・奥行きで指定</label>
+              <label><input type="radio" name="top-inset-mode" value="sides"> 辺ごとに指定</label>
+            </div>
+            <p class="hint-text" id="top-inset-stepped-note" hidden>二段のキャップでは辺ごとの指定は使えません。幅・奥行きの指定で作ります。</p>
+            <div id="top-inset-group" hidden>
+              <div class="top-inset-grid" role="group" aria-label="上から見た、辺ごとにすぼめる量 (mm)">
+                <label class="ti-b">奥 (mm)
+                  <input type="number" id="top-inset-b" min="0" max="100" step="0.05" value="0" class="num-input"></label>
+                <label class="ti-l">左 (mm)
+                  <input type="number" id="top-inset-l" min="0" max="100" step="0.05" value="0" class="num-input"></label>
+                <div class="ti-box" aria-hidden="true"><span>上面</span></div>
+                <label class="ti-r">右 (mm)
+                  <input type="number" id="top-inset-r" min="0" max="100" step="0.05" value="0" class="num-input"></label>
+                <label class="ti-f">手前 (mm)
+                  <input type="number" id="top-inset-f" min="0" max="100" step="0.05" value="0" class="num-input"></label>
+              </div>
+              <div class="top-inset-link">
+                <label><input type="checkbox" id="top-inset-link-lr"> 左右をそろえる</label>
+                <label><input type="checkbox" id="top-inset-link-bf"> 奥と手前をそろえる</label>
+                <label><input type="checkbox" id="top-inset-link-all"> 4辺をそろえる</label>
+              </div>
+              <p class="hint-text" id="top-inset-result"></p>
+              <p class="hint-text">値は底面の辺から内側へすぼめる量です。「幅・奥行きで指定」に戻すと、天面の大きさだけ引き継ぎ、中心のずれは捨てます。</p>
+            </div>
+          </div>
+            </div>
+          </details>
+          <details id="tilt-details" class="advanced" data-persist>
+            <summary>傾斜 (チルト)</summary>
+            <div class="advanced-body">
+
+          <label>
+            前後チルト (°) <span class="hint-text">正=後端基準・前低く</span>
+            <div class="slider-row">
+              <input type="range" id="tilt-x" min="-20" max="20" step="0.5" value="0">
+              <output for="tilt-x" id="tilt-x-val">0.0</output>
+            </div>
+          </label>
+
+          <label>
+            左右チルト (°) <span class="hint-text">正=左端基準・右低く</span>
+            <div class="slider-row">
+              <input type="range" id="tilt-y" min="-20" max="20" step="0.5" value="0">
+              <output for="tilt-y" id="tilt-y-val">0.0</output>
+            </div>
+          </label>
+
+          <label>
+            上面エッジのR (mm) <span class="hint-text">スムージング</span>
+            <div class="slider-row">
+              <input type="range" id="tilt-smooth" min="0" max="3" step="0.1" value="0">
+              <output for="tilt-smooth" id="tilt-smooth-val">0.0</output>
+            </div>
+          </label>
+
+          <label>
+            側面エッジのR (mm) <span class="hint-text">スムージング</span>
+            <div class="slider-row">
+              <input type="range" id="side-smooth" min="0" max="3" step="0.1" value="0">
+              <output for="side-smooth" id="side-smooth-val">0.0</output>
+            </div>
+          </label>
+
+          <div class="corner-height-grid" id="corner-height-display">
+            <div class="corner-height-title">天面 四隅の高さ (mm、目安)</div>
+            <div class="corner-cell">後左 <output id="corner-height-bl">—</output></div>
+            <div class="corner-cell">後右 <output id="corner-height-br">—</output></div>
+            <div class="corner-cell">前左 <output id="corner-height-fl">—</output></div>
+            <div class="corner-cell">前右 <output id="corner-height-fr">—</output></div>
+          </div>
+          <p class="dish-depth-note" id="dish-depth-note" hidden></p>
+            </div>
+          </details>
+          <details id="homing-details" class="advanced" data-persist>
+            <summary>ホーミングマーカー (F/J キーの触覚目印)</summary>
+            <div class="advanced-body">
+
+          <label>種別</label>
+          <div class="radio-group wrap">
+            <label><input type="radio" name="homing-type" value="none" checked> なし</label>
+            <label><input type="radio" name="homing-type" value="bar"> 横棒</label>
+            <label><input type="radio" name="homing-type" value="bump"> ドーム</label>
+          </div>
+
+          <label>
+            ホーミング高さ (mm) <span class="hint-text">+ 上方 / - 下方オフセット（チルト大の時は負値で控えめに）</span>
+            <div class="slider-row">
+              <input type="range" id="homing-height" min="-1" max="1.5" step="0.05" value="0.4">
+              <output for="homing-height" id="homing-height-val">0.40</output>
+            </div>
+          </label>
+
+          <label>
+            ホーミング長さ (mm) <span class="hint-text">bar 長さ / bump 半径目安</span>
+            <div class="slider-row">
+              <input type="range" id="homing-length" min="0.5" max="6" step="0.1" value="3.0">
+              <output for="homing-length" id="homing-length-val">3.0</output>
+            </div>
+          </label>
+
+          <label>
+            ホーミング幅 (mm) <span class="hint-text">bar 幅（bump では未使用）</span>
+            <div class="slider-row">
+              <input type="range" id="homing-width" min="0.3" max="3" step="0.1" value="0.8">
+              <output for="homing-width" id="homing-width-val">0.8</output>
+            </div>
+          </label>
+
+          <label>
+            中心からの距離 (mm) <span class="hint-text">手前の端の方へ離す距離。0 = 自動 (キーの大きさに合わせる)。天面からはみ出す分は自動で寄せます</span>
+            <div class="slider-row">
+              <input type="range" id="homing-offset" min="0" max="10" step="0.1" value="0">
+              <output for="homing-offset" id="homing-offset-val">自動</output>
+            </div>
+          </label>
+            </div>
+          </details>
+          <details id="step-details" class="advanced" data-persist>
+            <summary>段（二段）</summary>
+            <div class="advanced-body">
+          <p class="hint-text">低い台座の上に、一回り小さい上段が載る形にします。上段の天面の大きさは「上面」の指定です（台座より小さくすると台形になります）。</p>
+          <label>形</label>
+          <div class="radio-group wrap">
+            <label><input type="radio" name="cap-style" value="normal" checked> ふつう</label>
+            <label><input type="radio" name="cap-style" value="stepped"> 二段</label>
+          </div>
+          <div id="step-stepped-group" hidden>
+            <label data-dim="step-height">
+              台座の高さ (mm)
+              <div class="slider-row">
+                <input type="range" id="step-height" min="0.6" max="14.4" step="0.1" value="1.5">
+                <output for="step-height" id="step-height-val">1.5</output>
+              </div>
+            </label>
+            <label data-dim="step-inset">
+              肩の幅 (mm)
+              <div class="slider-row">
+                <input type="range" id="step-inset" min="0.3" max="3" step="0.1" value="1">
+                <output for="step-inset" id="step-inset-val">1.0</output>
+              </div>
+            </label>
+            <label data-dim="base-corner-r">
+              台座の角の R (mm)
+              <div class="slider-row">
+                <input type="range" id="base-corner-r" min="0" max="3" step="0.1" value="0">
+                <output for="base-corner-r" id="base-corner-r-val">0.0</output>
+              </div>
+            </label>
+            <label data-dim="base-edge-r">
+              台座の縁の R (mm)
+              <div class="slider-row">
+                <input type="range" id="base-edge-r" min="0" max="3" step="0.1" value="0">
+                <output for="base-edge-r" id="base-edge-r-val">0.0</output>
+              </div>
+            </label>
+            <label>上段の形</label>
+            <div class="radio-group wrap">
+              <label><input type="radio" name="upper-shape" value="rect" checked> 四角</label>
+              <label><input type="radio" name="upper-shape" value="polygon"> 多角形</label>
+              <label><input type="radio" name="upper-shape" value="round"> 丸</label>
+              <label><input type="radio" name="upper-shape" value="star"> 星</label>
+            </div>
+            <div id="ring-group" hidden>
+              <label class="check-row"><input type="checkbox" id="ring-fit"> マルカン（金属の輪）をはめる</label>
+              <div id="ring-fields" hidden>
+                <label class="check-row"><input type="checkbox" id="ring-base-round"> 台座も丸くする <span class="hint-text">外形を「丸」にします</span></label>
+                <label class="ring-groove-row">はめ方
+                  <select id="ring-groove" class="num-input">
+                    <option value="arc">円弧の溝（上から押し込む）</option>
+                    <option value="straight">首と返し</option>
+                  </select>
+                </label>
+                <div class="ring-grid">
+                  <label>輪の内径 (mm) <input type="number" id="ring-id" class="num-input" min="4.5" max="40" step="0.05" value="10"></label>
+                  <label>輪の外径 (mm) <input type="number" id="ring-od" class="num-input" min="5" max="50" step="0.05" value="14"></label>
+                  <label>輪の厚み (mm) <span class="hint-text">丸い針金の太さ。(外径−内径)÷2 と同じになるはず</span> <input type="number" id="ring-t" class="num-input" min="0.5" max="6" step="0.05" value="2"></label>
+                  <label>はめ合いのきつさ (mm) <input type="number" id="ring-interference" class="num-input" min="0" max="0.8" step="0.05" value="0.3"></label>
+                  <label>隙間 (mm) <input type="number" id="ring-clearance" class="num-input" min="0" max="0.5" step="0.05" value="0.15"></label>
+                </div>
+                <p class="hint-text ring-hint">輪の外径が台座より大きいとはみ出します。輪の実寸をノギスで測って入れてください。きつい・ゆるいときは「はめ合いのきつさ」で調整します。上段は丸（正円）、輪の高さぶんキャップを高くしてください。「円弧の溝」は、上段の周りに輪の針金に合う溝を作り、輪を一番上から押し込んではめます（輪の厚み = 針金の直径）。</p>
+              </div>
+            </div>
+            <label id="upper-sides-label" hidden>
+              辺の数 / 星の頂点の数
+              <div class="slider-row">
+                <input type="range" id="upper-sides" min="3" max="12" step="1" value="6">
+                <output for="upper-sides" id="upper-sides-val">6</output>
+              </div>
+            </label>
+            <label id="star-inner-ratio-label" hidden>
+              星のくぼみ (内側の半径 ÷ 外側の半径)
+              <div class="slider-row">
+                <input type="range" id="star-inner-ratio" min="0.3" max="0.8" step="0.05" value="0.5">
+                <output for="star-inner-ratio" id="star-inner-ratio-val">0.50</output>
+              </div>
+            </label>
+          </div>
+            </div>
+          </details>
+          </div>
+        </details>
+
+        <fieldset id="legend-policy-fieldset">
+          <legend>刻印と色（刻印の付け方は全キー共通）</legend>
+          <div class="radio-group wrap" id="legend-policy-group">
+            <label><input type="radio" name="legend-policy" value="none"> 無刻印（全キー）</label>
+            <label><input type="radio" name="legend-policy" value="single" checked> 刻印あり</label>
+          </div>
+          <p class="hint-text" id="legend-policy-note"></p>
+        </fieldset>
+
+        <details id="legend-details" class="advanced" data-kind="text" open>
+          <summary>刻印</summary>
+          <div class="advanced-body needs-sel">
+
+          <div class="radio-group wrap legend-kind-group" id="legend-kind-group" role="radiogroup" aria-label="刻印の種類">
+            <label><input type="radio" name="legend-kind" value="text" checked> 文字</label>
+            <label><input type="radio" name="legend-kind" value="image"> 画像</label>
+            <label><input type="radio" name="legend-kind" value="both"> 文字＋画像</label>
+          </div>
+
+          <div id="legend-image-group" class="legend-image-group">
+            <div class="legend-image-pick">
+              <button type="button" id="legend-image-pick" class="btn btn-xs" title="PNG・JPG・SVG の画像を刻印にします">画像を選ぶ…</button>
+              <input type="file" id="legend-image-file" accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml" hidden>
+              <button type="button" id="legend-image-clear" class="btn btn-xs" hidden>画像を外す</button>
+              <span id="legend-image-name" class="hint-text"></span>
+            </div>
+            <p class="hint-text" id="legend-image-drop-hint">PNG・JPG・SVG。この「刻印」の欄に画像をドラッグ＆ドロップしても読み込めます。透明な部分は塗りません。画像の権利は、使う人の責任です。</p>
+            <p class="legend-image-msg error" id="legend-image-error" role="alert" hidden></p>
+
+            <div id="legend-image-body" hidden>
+              <label class="legend-image-colors-label" for="legend-image-colors">色の数 (本体を含む。2〜4)
+                <input type="number" id="legend-image-colors" min="2" max="4" step="1" value="4" class="num-input">
+              </label>
+              <div id="legend-image-swatch-bar" class="color-swatch-bar" role="tablist" aria-label="画像のカラーパレット選択"></div>
+              <ul id="legend-image-palette" class="image-palette" aria-label="画像のパレット"></ul>
+              <datalist id="legend-image-color-candidates"></datalist>
+              <p class="hint-text">色を変えるとその色で塗ります。「本体の色にする」にした色は塗らず、本体の色のままにします。色の見本の欄には、キーボードですでに使っている色が候補に出ます。</p>
+              <div class="image-keycolors" id="legend-image-keycolors" aria-live="polite">
+                <p class="image-keycolors-msg" id="legend-image-keycolors-msg"></p>
+                <ul class="image-keycolors-list" id="legend-image-keycolors-list" aria-label="キーボード全体で使っている色"></ul>
+              </div>
+
+              <label>
+                細部を消す最小の大きさ (mm)
+                <div class="slider-row">
+                  <input type="range" id="legend-image-minfeat" min="0" max="2" step="0.05" value="0.4">
+                  <output for="legend-image-minfeat" id="legend-image-minfeat-val">0.40</output>
+                </div>
+              </label>
+              <p class="hint-text" id="legend-image-minfeat-note">この大きさより細い線や小さい点は、印刷できないので消します (既定はノズル径の目安 0.4mm)。</p>
+
+              <div class="image-compare" id="legend-image-compare">
+                <figure>
+                  <figcaption>元の画像</figcaption>
+                  <svg id="legend-image-svg-src" class="image-2d" role="img" aria-label="元の画像を天面の枠に置いた図"></svg>
+                </figure>
+                <figure>
+                  <figcaption>印刷される形 (細部を消したあと)</figcaption>
+                  <svg id="legend-image-svg-out" class="image-2d" role="img" aria-label="印刷される形を天面の枠に置いた図"></svg>
+                </figure>
+              </div>
+              <ul id="legend-image-notes" class="legend-image-notes hint-text"></ul>
+
+              <h4 class="sub-heading">大きさと位置</h4>
+              <label>
+                大きさ (倍率 %) <span class="hint-text">100% = 天面に収まる最大</span>
+                <div class="slider-row">
+                  <input type="range" id="legend-image-scale" min="10" max="150" step="1" value="100">
+                  <input type="number" id="legend-image-scale-num" min="10" max="150" step="1" value="100" class="num-input" aria-label="倍率 (%)">
+                </div>
+              </label>
+              <div class="legend-row">
+                <label class="inline-label">位置 X (mm)
+                  <input type="number" id="legend-image-dx" min="-15" max="15" step="0.1" value="0" class="num-input">
+                </label>
+                <label class="inline-label">Y (mm)
+                  <input type="number" id="legend-image-dy" min="-15" max="15" step="0.1" value="0" class="num-input">
+                </label>
+                <button type="button" id="legend-image-center" class="btn btn-xs" title="位置を天面の中央に戻します">中央に戻す</button>
+              </div>
+              <p class="hint-text">「印刷される形」の図をドラッグすると動きます。図を選んで矢印キー (Shift で 1mm) でも動かせます。X は右、Y は奥 (図の上) が +。</p>
+
+              <div class="legend-row">
+                <button type="button" id="legend-image-crop-btn" class="btn btn-xs" aria-expanded="false" aria-controls="legend-image-crop">トリミング…</button>
+                <span id="legend-image-crop-state" class="hint-text"></span>
+              </div>
+              <div id="legend-image-crop" class="image-crop" hidden>
+                <p class="hint-text" id="legend-image-crop-note"></p>
+                <div class="image-crop-stage" id="legend-image-crop-stage" tabindex="0" role="group"
+                     aria-label="トリミングの範囲。図の上をドラッグして選びます。矢印キーで動かし、Shift と矢印キーで大きさを変えます">
+                  <svg id="legend-image-crop-svg" class="image-crop-svg"></svg>
+                </div>
+                <div class="image-crop-fields">
+                  <label>左 (%) <input type="number" id="crop-x" min="0" max="99" step="1" class="num-input"></label>
+                  <label>上 (%) <input type="number" id="crop-y" min="0" max="99" step="1" class="num-input"></label>
+                  <label>幅 (%) <input type="number" id="crop-w" min="1" max="100" step="1" class="num-input"></label>
+                  <label>高さ (%) <input type="number" id="crop-h" min="1" max="100" step="1" class="num-input"></label>
+                </div>
+                <label class="image-crop-square"><input type="checkbox" id="crop-square"> 正方形に固定</label>
+                <div class="legend-row">
+                  <button type="button" id="crop-apply" class="btn btn-xs">この範囲で切り出す</button>
+                  <button type="button" id="crop-reset" class="btn btn-xs">全体に戻す</button>
+                  <button type="button" id="crop-close" class="btn btn-xs">閉じる</button>
+                </div>
+              </div>
+              <p class="hint-text">大きさと位置は、下の「刻印の詳細」で決めます。方式は埋め込み・浮き出しにすると、色ごとの別の部品になります (彫り込みは 1 色の溝)。</p>
+            </div>
+          </div>
+
+          <label for="legend-font" id="legend-font-label" class="legend-text-only">フォント <span class="hint-text">日本語・全角文字は「自動」か、日本語のフォント (BIZ UDゴシックなど)</span></label>
+          <div class="font-picker legend-text-only" id="legend-font-picker">
+            <button type="button" id="legend-font" name="legend-font" class="select-compact font-picker-btn" role="combobox"
+                    aria-haspopup="listbox" aria-expanded="false" aria-controls="legend-font-list" aria-labelledby="legend-font-label legend-font-current" value="auto">
+              <span id="legend-font-current" class="font-picker-name">自動</span>
+              <span id="legend-font-preview" class="font-picker-preview" aria-hidden="true"></span>
+              <span class="font-picker-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="legend-font-list" class="font-picker-list" role="listbox" aria-labelledby="legend-font-label" hidden></div>
+          </div>
+          <div id="legend-font-sample" class="font-sample legend-text-only" aria-label="選んだフォントの見本">Aa ⌘</div>
+          <div id="legend-font-note" class="hint-text legend-text-only"></div>
+
+          <label class="legend-text-only">
+            刻印文字 (最大12文字)
+            <div class="legend-row">
+              <input type="text" id="legend-text" maxlength="12" placeholder="例: A, Enter, Ctrl">
+              <input type="text" id="legend-effective" maxlength="8" readonly disabled hidden aria-label="実際に使う刻印文字（変更できません）">
+              <button type="button" id="legend-from-keymap-btn" class="btn btn-xs" title="キーマップのラベルを自動設定">自動</button>
+            </div>
+          </label>
+          <button type="button" id="legend-register-all-btn" class="btn btn-xs legend-text-only" title="全キーの刻印文字を、そのキーのラベルから「自動」と同じ規則で決めて書き込みます（手で入れた刻印文字は上書きされます）">全キーにキーマップの文字を登録</button>
+
+          <div id="legend-mode-rows" class="legend-mode-rows">
+            <h4 class="sub-heading">刻印の方式と色</h4>
+            <label>刻印の方式</label>
+            <div class="radio-group wrap" id="legend-mode-group">
+              <label><input type="radio" name="legend-mode" value="engrave" checked> 彫り込み</label>
+              <label><input type="radio" name="legend-mode" value="inlay"> 埋め込み</label>
+              <label><input type="radio" name="legend-mode" value="raised"> 浮き出し</label>
+            </div>
+            <p class="hint-text" id="legend-mode-note"></p>
+
+            <label id="legend-depth-label">
+            刻印深さ (mm)
+            <div class="slider-row">
+              <input type="range" id="legend-depth" min="0.1" max="1.0" step="0.05" value="0.3">
+              <output for="legend-depth" id="legend-depth-val">0.3</output>
+            </div>
+          </label>
+
+          <label class="check-row" id="legend-inlay-full-label" hidden>
+            <input type="checkbox" id="legend-inlay-full">
+            埋め込みを天面の厚みいっぱいまで入れる
+            <span class="hint-text">本体の色が濃いとき向け。埋め込みの色が、天面の裏（空洞の天井）まで届きます（刻印の深さは使いません）</span>
+          </label>
+
+          <label id="legend-raise-label" hidden>
+            浮き出しの高さ (mm)
+            <div class="slider-row">
+              <input type="range" id="legend-raise-mm" min="0.2" max="1.0" step="0.05" value="0.4">
+              <output for="legend-raise-mm" id="legend-raise-mm-val">0.40</output>
+            </div>
+          </label>
+
+            <div class="color-row legend-text-only" id="legend-color-row">
+              <label for="legend-color">刻印の色</label>
+              <input type="color" id="legend-color" value="#222222">
+              <span class="color-state hint-text" id="legend-color-state">指定なし</span>
+              <button type="button" id="legend-color-clear-btn" class="btn btn-xs" title="刻印の色の指定をやめる">解除</button>
+            </div>
+            <p class="hint-text legend-text-only" id="legend-color-note"></p>
+            <p class="hint-text" id="legend-colors-note">色の数: <strong id="legend-colors-now">1</strong>（下の「本体の色と色数」で変えます。埋め込み・浮き出しを選ぶと、1 のときは自動で 2 になります）<strong id="legend-colors-toast" role="status"></strong></p>
+          </div>
+
+          <details id="legend-extra-details" class="advanced" data-persist>
+            <summary>刻印の詳細（記号・大きさ・位置・SVG・フォントの追加）</summary>
+            <div class="advanced-body">
+          <div id="legend-palette-tabs" class="palette-tabs legend-text-only" role="tablist" aria-label="記号の分類"></div>
+          <div id="legend-palette" class="symbol-palette legend-text-only" role="tabpanel" aria-label="記号のパレット。押すと刻印文字の入力欄のカーソルの位置に入ります"></div>
+          <p class="hint-text legend-text-only" id="legend-palette-note"></p>
+
+          <label class="legend-text-only">
+            特殊キーの表記 <span class="hint-text">キーマップの読み込みと「自動」で使います</span>
+          </label>
+          <div class="radio-group wrap legend-text-only" id="special-key-style-group">
+            <label><input type="radio" name="special-key-style" value="text" checked> 文字 (Shift)</label>
+            <label><input type="radio" name="special-key-style" value="symbol"> 記号 (⇧)</label>
+          </div>
+
+          <label>
+            刻印の大きさ (mm) <span class="hint-text">空欄 = 自動 (1U は 4.0。画像は天面に収まる最大)。文字はフォントの大きさ、SVG・画像は絵の縦の長さ</span>
+            <input type="number" id="legend-size-mm" min="1" max="30" step="0.5" placeholder="自動" class="num-input">
+          </label>
+
+          <label>位置 <span class="hint-text">天面の端から 1mm 内側を基準に揃える</span></label>
+          <div class="align-grid" id="legend-align-group" role="radiogroup" aria-label="刻印の揃え">
+            <label title="左上"><input type="radio" name="legend-align" value="top-left"><span>↖</span></label>
+            <label title="上"><input type="radio" name="legend-align" value="top"><span>↑</span></label>
+            <label title="右上"><input type="radio" name="legend-align" value="top-right"><span>↗</span></label>
+            <label title="左"><input type="radio" name="legend-align" value="left"><span>←</span></label>
+            <label title="中央"><input type="radio" name="legend-align" value="center" checked><span>●</span></label>
+            <label title="右"><input type="radio" name="legend-align" value="right"><span>→</span></label>
+            <label title="左下"><input type="radio" name="legend-align" value="bottom-left"><span>↙</span></label>
+            <label title="下"><input type="radio" name="legend-align" value="bottom"><span>↓</span></label>
+            <label title="右下"><input type="radio" name="legend-align" value="bottom-right"><span>↘</span></label>
+          </div>
+          <div class="legend-row">
+            <label class="inline-label">ずれ X (mm)
+              <input type="number" id="legend-dx-mm" min="-15" max="15" step="0.1" value="0" class="num-input">
+            </label>
+            <label class="inline-label">Y (mm)
+              <input type="number" id="legend-dy-mm" min="-15" max="15" step="0.1" value="0" class="num-input">
+            </label>
+          </div>
+          <p class="hint-text">X は右が +、Y は奥 (画面の上) が +。天面からはみ出すときは、プレビューに注意が出ます</p>
+
+          <div class="legend-svg-box legend-text-only">
+            <label class="btn btn-xs" for="legend-svg-file" title="塗りつぶしの形の SVG を刻印にします (Windows のマークなど)">SVG を読み込む</label>
+            <input type="file" id="legend-svg-file" accept=".svg,image/svg+xml" hidden>
+            <input type="hidden" id="legend-svg-data" value="">
+            <input type="hidden" id="legend-svg-name-data" value="">
+            <button type="button" id="legend-svg-clear" class="btn btn-xs" hidden>SVG を外す</button>
+            <span id="legend-svg-name" class="hint-text"></span>
+            <p class="hint-text">塗りつぶしの形だけ使えます (線だけの SVG は不可)。SVG があるときは、刻印文字より SVG を刻みます。この絵の権利は、使う人の責任です。</p>
+          </div>
+
+          <div class="legend-row legend-text-only">
+            <button type="button" id="legend-font-add" class="btn btn-xs">フォントを追加…</button>
+            <button type="button" id="legend-font-del" class="btn btn-xs" hidden>このフォントを削除</button>
+            <input type="file" id="legend-font-file" accept=".ttf,.otf,font/ttf,font/otf" hidden>
+          </div>
+          <div class="hint-text legend-text-only">TTF / OTF を追加できます。フォントのライセンスは、使う人の責任です。</div>
+            </div>
+          </details>
+
+          </div>
+        </details>
+
+        <fieldset id="multicolor-fieldset">
+          <legend>カラーパレット（本体・刻印・画像の色と色数）</legend>
+          <div id="mc-swatch-palette" class="color-swatch-bar" role="tablist" aria-label="キーのカラーパレット"></div>
+
+          <div class="color-row" id="mc-colors-row">
+            <label for="mc-colors">色の数</label>
+            <input type="number" id="mc-colors" value="1" min="1" max="4" step="1" class="num-input" title="プリント出力の「色の数」と同じ値です">
+            <span class="hint-text">プリンターで使える色の数（プリント出力の「色の数」と同じ）</span>
+          </div>
+          <p class="hint-text" id="mc-select-note"></p>
+
+          <div class="color-row" id="body-color-row">
+            <label for="body-color">本体の色</label>
+            <input type="color" id="body-color" value="#cccccc">
+            <span class="color-state hint-text" id="body-color-state">指定なし</span>
+            <button type="button" id="body-color-clear-btn" class="btn btn-xs" title="本体の色の指定をやめる">解除</button>
+          </div>
+          <div id="mc-keycolors-summary" class="image-keycolors" aria-live="polite"></div>
+          <p class="hint-text" id="color-note">上のパレットで部位（本体・刻印・画像の色）を選ぶとその場所を直せます。複数キー選択でまとめて塗れます。</p>
+        </fieldset>
+
+        <div id="action-buttons">
+          <div class="btn-row">
+            <button type="button" id="copy-params-btn" class="btn btn-secondary" title="選択キーの設定をコピー">コピー</button>
+            <button type="button" id="paste-params-btn" class="btn btn-secondary" disabled title="コピーした設定を選択キーに貼り付け">ペースト</button>
+          </div>
+          <p class="hint-text" id="apply-all-note">「全キーに適用」は、刻印の文字（キーマップから読んだ値のまま）、ホーミング、mm 指定の寸法は配りません（それ以外の形・刻印の方式と色は全キーに配ります。上面の U 指定は、キーの大きさに合わせてすぼまる量をそろえて配ります）</p>
+          <div class="btn-row">
+            <button type="button" id="flip-tilt-x-btn" class="btn btn-secondary" title="前後チルトの符号を反転">前後チルト反転</button>
+            <button type="button" id="flip-tilt-y-btn" class="btn btn-secondary" title="左右チルトの符号を反転">左右チルト反転</button>
+          </div>
+        </div>
+
+        <details id="group-details" class="advanced" data-persist>
+          <summary>グループ（左右連動など）</summary>
+          <div class="advanced-body">
+<fieldset id="group-section">
+                    <p id="group-current" class="hint-text">キーを選ぶと、そのキーのグループが出ます</p>
+          <p id="group-link-note" class="hint-text"></p>
+          <div class="btn-row">
+            <button type="button" id="group-make-btn" class="btn btn-secondary" title="選んでいるキー (Shift+クリックで複数) でグループを作る。1 つのキーは 1 つのグループだけ">グループを作る</button>
+            <button type="button" id="group-remove-btn" class="btn btn-secondary" title="選んでいるキーをグループから外す">グループから外す</button>
+          </div>
+          <button type="button" id="group-split-btn" class="btn btn-secondary" title="キーボードの中央で左右に分けて、1 つのグループ「左右」にする (左手の最初のキーが基準。右手のキーは左右反転)">左右の半分で分ける</button>
+          <details id="group-list-details" open>
+            <summary id="group-list-summary">グループの一覧 (0)</summary>
+            <ul id="group-list" class="group-list"></ul>
+          </details>
+        </fieldset>
+          </div>
+        </details>
+
+        <fieldset id="stem-print-fieldset">
+          <legend>ステムとプリンタ <span class="legend-scope">全キー共通</span></legend>
+
+          <label>ステム種別</label>
+          <div class="radio-group wrap">
+            <label><input type="radio" name="stem-type" value="mx" checked> MX</label>
+            <label><input type="radio" name="stem-type" value="choc_v2"> Kailh Choc v2</label>
+            <label><input type="radio" name="stem-type" value="choc_v1"> Choc v1</label>
+            <label><input type="radio" name="stem-type" value="alps"> Alps</label>
+            <label><input type="radio" name="stem-type" value="none"> なし</label>
+          </div>
+
+          <label>プリンタ種別</label>
+          <div class="radio-group">
+            <label><input type="radio" name="printer-type" value="fdm" checked> FDM</label>
+            <label><input type="radio" name="printer-type" value="sla"> SLA (レジン)</label>
+          </div>
+
+          <details id="print-details" class="advanced" data-persist>
+            <summary>ステムの詳細（公差・深さ・外径・リードイン・片側削り・エア抜き）</summary>
+            <div class="advanced-body">
+
+          <label>
+            ステム公差 (mm) <span class="hint-text">大きいほどステム穴が広がる</span>
+            <div class="slider-row">
+              <input type="range" id="tolerance" min="0" max="0.4" step="0.01" value="0.2">
+              <output for="tolerance" id="tolerance-val">0.20</output>
+            </div>
+          </label>
+
+          <label>
+            ステム深さ (mm) <span class="hint-text">十字穴/ピン穴の深さ</span>
+            <div class="slider-row">
+              <input type="range" id="stem-depth" min="1.0" max="5.0" step="0.1" value="2.8">
+              <output for="stem-depth" id="stem-depth-val">2.8</output>
+            </div>
+          </label>
+
+          <label class="check-row">
+            <input type="checkbox" id="stem-align-wall">
+            ステムの下端を外壁にそろえる（0° 印刷向け）
+            <span class="hint-text">ステム深さがキャップの中より深いとき、外壁の下端に合わせて深さを自動で縮める</span>
+          </label>
+          <div id="stem-align-info" class="hint-text"></div>
+
+          <label>
+            FDM片側削り (mm) <span class="hint-text">家庭用FDMの底面膨らみ対策。0=削りなし、推奨0.3</span>
+            <div class="slider-row">
+              <input type="range" id="fdm-stem-trim" min="0" max="0.7" step="0.05" value="0">
+              <output for="fdm-stem-trim" id="fdm-stem-trim-val">0.00</output>
+            </div>
+          </label>
+
+          <label>
+            MXリードイン (mm) <span class="hint-text">十字穴の入口の面取り (差し込み案内)。MX・Choc v2 のみ。FDM は 0.4 前後</span>
+            <div class="slider-row">
+              <input type="range" id="mx-lead-in" min="0" max="0.5" step="0.05" value="0.4">
+              <output for="mx-lead-in" id="mx-lead-in-val">0.40</output>
+            </div>
+          </label>
+
+          <label>
+            ステムの外径 (mm) <span class="hint-text">MX・Choc v2 のみ。公差とは別。十字の先端の壁が薄いときは自動で広がる</span>
+            <div class="slider-row">
+              <input type="range" id="mx-housing-d" min="5.2" max="6.4" step="0.1" value="5.5">
+              <output for="mx-housing-d" id="mx-housing-d-val">5.5</output>
+            </div>
+          </label>
+
+          <label>エア抜き穴の向き <span class="hint-text">MX・Choc v2 のみ。none で穴なし</span></label>
+          <div class="radio-group wrap">
+            <label><input type="radio" name="vent-direction" value="+y" checked> 後 (+Y)</label>
+            <label><input type="radio" name="vent-direction" value="-y"> 前 (-Y)</label>
+            <label><input type="radio" name="vent-direction" value="-x"> 左 (-X)</label>
+            <label><input type="radio" name="vent-direction" value="+x"> 右 (+X)</label>
+            <label><input type="radio" name="vent-direction" value="none"> なし</label>
+          </div>
+          <div id="stem-dimensions" class="hint-text"></div>
+            </div>
+          </details>
+        </fieldset>
+
+      </form>
+
+    </aside>
+  </main>
+
+  <footer id="status-bar">
+    <span id="generate-status"></span>
+    <div class="tool-group tool-group-output" id="group-output" role="group" aria-label="出力">
+      <button type="button" id="export-btn" class="btn btn-primary" title="出力のしかた (対象・形式・まとめ方・積層ピッチ) を選んで、STL / 3MF を作る">STL / 3MF を出力…</button>
+      <button type="button" id="export-quick-btn" class="btn" title="選んでいるキー 1 つを、いまの設定 (積層ピッチなど) の STL ですぐ保存">選んだキーを STL</button>
+      <button id="kcg-save-btn" type="button" class="btn" title="プロジェクト（キーマップと全設定）を保存する。保存したファイルがあればそこへ上書き (Ctrl+S)">上書き保存</button>
+      <button id="kcg-saveas-btn" type="button" class="btn" title="保存先とファイル名を選んで、プロジェクトを保存する">名前を付けて保存…</button>
+    </div>
+  </footer>
+
+  <!-- 出力のモーダル (対象 / 形式 / まとめ方 / 造形エリアと並べ方 / 積層ピッチ) -->
+  <!-- 対話モード: 選択と数値の入力だけで、順に聞きながら設定を進める (js/features/wizard/)。後ろのモーダル (保存の確認・個数など) がこの上に重なるよう、最初に置く -->
+  <div id="wizard-modal" class="modal wizard-modal hidden" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content wizard-content">
+      <div class="wizard-head">
+        <span id="wizard-progress" class="wizard-progress" aria-live="polite"></span>
+        <h2 id="wizard-title" tabindex="-1"></h2>
+      </div>
+      <div id="wizard-body" class="wizard-body"></div>
+      <p id="wizard-msg" class="wizard-msg" role="status" hidden></p>
+      <div class="wizard-foot">
+        <button type="button" class="btn" data-wz="cancel" title="対話モードをやめて、普段の画面に戻ります（選んだ設定は当てません）">やめる</button>
+        <span class="wizard-foot-gap"></span>
+        <button type="button" class="btn" data-wz="back">戻る</button>
+        <button type="button" class="btn" data-wz="skip" title="このステップは、今の設定のまま進みます">スキップ</button>
+        <button type="button" class="btn btn-primary" data-wz="next">次へ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-layout-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pl-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-wide">
+      <h2 id="pl-title">出力</h2>
+      <div id="ex-presets" class="ex-presets" role="group" aria-label="目的から選ぶ">
+        <span class="ex-presets-label">目的から選ぶ</span>
+        <button type="button" class="btn btn-xs" data-preset="try-one" title="選んだキーを 1 つずつ、STL で出す。まず試し刷りに">1 キーずつ試す（選んだキー、STL）</button>
+        <button type="button" class="btn btn-xs" data-preset="mono-sheet" title="全キーを 1 枚の STL に並べる">単色で 1 枚に並べる（全キー、STL、1 枚）</button>
+        <button type="button" class="btn btn-xs" data-preset="multi-sheet" title="全キーを 1 枚の 3MF に並べる（色を使うとき）">多色で 1 枚に並べる（全キー、3MF、1 枚）</button>
+        <button type="button" class="btn btn-xs" data-preset="resin" title="レジン（SLA）: 全キーを傾けてプレートごとに並べる STL">レジン（SLA）</button>
+      </div>
+      <div class="modal-body pl-columns" id="pl-columns">
+        <div class="pl-form has-layout" id="pl-form">
+          <fieldset class="pl-section">
+            <legend>対象</legend>
+            <div class="radio-group">
+              <label id="pl-scope-selected-label"><input type="radio" name="pl-scope" value="selected"> 選んだキー (<span id="pl-sel-count">0</span>)</label>
+              <label><input type="radio" name="pl-scope" value="all" checked> 全キー (<span id="pl-all-count">0</span>)</label>
+            </div>
+            <div class="ex-qty-row">
+              <label for="ex-qty" id="ex-qty-label">個数（各キー）</label>
+              <input type="number" id="ex-qty" class="num-input ex-qty-input" min="1" max="200" step="1" placeholder="キーごとの設定" aria-describedby="ex-qty-note">
+              <label for="ex-sets">セット数</label>
+              <input type="number" id="ex-sets" class="num-input ex-qty-input" min="1" max="500" step="1" value="1">
+            </div>
+            <div id="ex-qty-note" class="hint-text"></div>
+            <div id="ex-qty-total" class="ex-qty-total" aria-live="polite"></div>
+          </fieldset>
+
+          <fieldset class="pl-section">
+            <legend>ファイル名</legend>
+            <input type="text" id="ex-file-name" class="num-input ex-file-name" maxlength="100" placeholder="print_layout" autocomplete="off" aria-label="ファイル名 (拡張子は自動で付きます)">
+            <div class="hint-text">拡張子は自動で付きます。空なら自動の名前。ZIP の中のファイルにも前に付きます</div>
+          </fieldset>
+
+          <fieldset class="pl-section">
+            <legend>形式</legend>
+            <div class="radio-group wrap">
+              <label><input type="radio" name="ex-format" value="stl" checked> STL</label>
+              <label><input type="radio" name="ex-format" value="3mf"> 3MF</label>
+              <label id="ex-format-color-label"><input type="radio" name="ex-format" value="stl-color"> 色ごとの STL (ZIP)</label>
+            </div>
+            <div id="ex-format-note" class="hint-text"></div>
+            <div id="pl-slicer-group" class="pl-slicer hidden">
+              <span class="pl-slicer-title">スライサー <span class="hint-text">3MF の色をフィラメントに割り当てる設定の形</span></span>
+              <label><input type="radio" name="pl-slicer" value="bambu" checked> Bambu Studio / OrcaSlicer / Flash Studio / Snapmaker Orca / Creality Print 5+</label>
+              <label><input type="radio" name="pl-slicer" value="prusa"> PrusaSlicer</label>
+              <label><input type="radio" name="pl-slicer" value="generic"> その他</label>
+            </div>
+            <div id="pl-color-warning" class="pl-warning hidden" role="alert"></div>
+          </fieldset>
+
+          <fieldset class="pl-section">
+            <legend>まとめ方</legend>
+            <div class="radio-group wrap">
+              <label id="ex-bundle-per-key-label"><input type="radio" name="ex-bundle" value="per-key" checked> <span id="ex-bundle-per-key-text">キーごとのファイル (ZIP)</span></label>
+              <label id="ex-bundle-single-label"><input type="radio" name="ex-bundle" value="single"> 1枚にまとめる</label>
+              <label id="ex-bundle-plates-label"><input type="radio" name="ex-bundle" value="plates"> プレートごと</label>
+            </div>
+            <div id="ex-bundle-note" class="hint-text"></div>
+          </fieldset>
+
+          <div id="ex-layout-section" class="pl-form-group">
+            <fieldset class="pl-section">
+              <legend>造形エリアと並べ方</legend>
+              <div class="pl-xyz">
+                <label>X (mm)<input type="number" id="pl-plate-width" value="200" min="50" max="600" step="1" class="num-input"></label>
+                <label>Y (mm)<input type="number" id="pl-plate-depth" value="200" min="50" max="600" step="1" class="num-input"></label>
+                <label>Z (mm)<input type="number" id="pl-plate-height" value="200" min="10" max="600" step="1" class="num-input"></label>
+                <label>色の数<input type="number" id="pl-colors" value="1" min="1" max="4" step="1" class="num-input"></label>
+              </div>
+              <div class="tilt-presets" id="pl-bed-chips">
+                <button type="button" class="btn btn-xs bed-chip" data-x="180" data-y="180">180×180</button>
+                <button type="button" class="btn btn-xs bed-chip" data-x="220" data-y="220">220×220</button>
+                <button type="button" class="btn btn-xs bed-chip" data-x="256" data-y="256">256×256</button>
+                <button type="button" class="btn btn-xs bed-chip" data-x="350" data-y="350">350×350</button>
+              </div>
+              <div class="pl-xyz">
+                <label>キー間隔 (mm)<input type="number" id="pl-gap" value="2" min="0" max="20" step="0.5" class="num-input"></label>
+                <label data-mode="plates">縁の余白 (mm)<input type="number" id="pl-margin" value="5" min="0" max="50" step="0.5" class="num-input"></label>
+                <label data-mode="single">行あたりキー数<input type="number" id="pl-keys-per-row" placeholder="自動" min="1" max="100" step="1" class="num-input"></label>
+              </div>
+              <div class="radio-group wrap" data-mode="plates">
+                <label><input type="radio" name="pl-orientation" value="top_up" checked> 天面を上</label>
+                <label><input type="radio" name="pl-orientation" value="top_down"> 天面を下</label>
+                <label><input type="checkbox" id="pl-rotate"> 90度回して詰める</label>
+              </div>
+              <div id="pl-orientation-note" class="hint-text hidden">傾斜角を付けると、傾けた向きで置くため、天面の上 / 下は選べません。</div>
+              <label class="pl-tilt">
+                傾斜角 <span class="hint-text">キーを 1 個ずつ傾けて並べ直す</span>
+                <div class="tilt-presets">
+                  <button type="button" class="btn btn-xs tilt-preset-btn active" data-angle="0">0°（水平）</button>
+                  <button type="button" class="btn btn-xs tilt-preset-btn" data-angle="30">30°</button>
+                  <button type="button" class="btn btn-xs tilt-preset-btn" data-angle="45">45°</button>
+                  <button type="button" class="btn btn-xs tilt-preset-btn" data-angle="60">60°</button>
+                  <button type="button" class="btn btn-xs tilt-preset-btn" data-angle="90">90°（横倒し）</button>
+                  <button type="button" class="btn btn-xs tilt-preset-btn" data-angle="105">105°</button>
+                </div>
+                <div class="tilt-free">
+                  <span class="unit-input"><input type="number" id="pl-tilt-input" class="num-input" min="0" max="180" step="0.5" value="0" aria-label="傾斜角 (度)"><span class="unit" aria-hidden="true">°</span></span>
+                  <button type="button" class="btn btn-xs" id="pl-tilt-recommend-btn" title="先頭のキーの形で、ベッドに接する面積が大きくなる角度を調べます">おすすめ角度を調べる</button>
+                  <button type="button" class="btn btn-xs hidden" id="pl-tilt-apply-btn">この角度にする</button>
+                  <span id="pl-tilt-side-btns" class="tilt-side-btns"></span>
+                  <span id="pl-tilt-recommend" class="hint-text tilt-result"></span>
+                </div>
+              </label>
+              <label id="pl-z-scale-row" data-mode="single">
+                Z軸補正スケール <span class="hint-text">レジン引張り補正（1.00=なし、例: 1.02）</span>
+                <input type="number" id="pl-z-scale" value="1.00" min="0.90" max="1.20" step="0.01" class="num-input">
+              </label>
+            </fieldset>
+          </div>
+
+          <fieldset class="pl-section">
+            <legend>積層ピッチ</legend>
+            <div class="pl-xyz">
+              <label>積層ピッチ (mm)<input type="number" id="ex-layer-height" value="0.2" min="0.02" max="0.6" step="0.01" class="num-input"></label>
+            </div>
+            <label class="check-row"><input type="checkbox" id="ex-layer-align" checked> 刻印と天面を積層ピッチにそろえる</label>
+            <div class="hint-text">そろえるのは出力するときだけです。プレビューと、キーごとの値は変えません。3MF では、Bambu 系 / Prusa のスライサーの設定に積層ピッチを書きます。</div>
+          </fieldset>
+        </div>
+
+        <div class="pl-preview" id="pl-preview-pane">
+          <div id="pl-plan-summary" class="pl-summary hint-text">まとめ方でプレートごとを選ぶと、配置が表示されます。</div>
+          <div id="pl-plan-error" class="pl-error hidden" role="alert"></div>
+          <div id="pl-plates" class="pl-plates"></div>
+        </div>
+      </div>
+      <div id="ex-layer-note" class="ex-note hidden"></div>
+      <div id="ex-reason" class="ex-note ex-reason hidden" role="alert"></div>
+      <div id="ex-estimate" class="ex-estimate hidden">
+        <div><span id="ex-estimate-text" class="ex-estimate-text"></span>
+          <span class="hint-text">目安です。実際の時間はスライサーで確認してください</span></div>
+        <details class="ex-estimate-settings">
+          <summary>前提を変える (FDM)</summary>
+          <div class="pl-xyz">
+            <label>外周の本数<input type="number" id="et-perimeters" min="1" max="10" step="1" class="num-input"></label>
+            <label>充填率 (%)<input type="number" id="et-infill" min="0" max="100" step="1" class="num-input"></label>
+            <label>外周の速度 (mm/s)<input type="number" id="et-outer" min="5" max="500" step="5" class="num-input"></label>
+            <label>充填の速度 (mm/s)<input type="number" id="et-inner" min="5" max="500" step="5" class="num-input"></label>
+          </div>
+        </details>
+      </div>
+      <div class="modal-footer">
+        <span id="ex-summary" class="ex-summary"></span>
+        <button type="button" id="pl-cancel-btn" class="btn">キャンセル</button>
+        <button type="button" id="pl-generate-btn" class="btn btn-primary">生成してダウンロード</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- キーボード全体 3D プレビューモーダル -->
+  <div id="kb-preview-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>キーボード全体 3D プレビュー</h2>
+        <button type="button" id="kb-preview-close-btn" class="btn" title="閉じる">✕ 閉じる</button>
+      </div>
+      <div id="kb-preview-progress">
+        <div id="kb-preview-progress-track"><div id="kb-preview-bar"></div></div>
+        <span id="kb-preview-progress-text">0 / 0</span>
+      </div>
+      <div id="kb-preview-container"></div>
+    </div>
+  </div>
+
+  <!-- 保存していない変更の確認 -->
+  <div id="unsaved-modal" class="modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="unsaved-title" aria-describedby="unsaved-desc">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2 id="unsaved-title">今のプロジェクトを保存しますか？</h2>
+      <p id="unsaved-desc" class="hint-text">保存していない変更があります。</p>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-choice="cancel">キャンセル</button>
+        <button type="button" class="btn" data-choice="discard">保存しないで開く</button>
+        <button type="button" class="btn btn-primary" data-choice="save">保存してから開く</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 単キー作成: 何個作るか -->
+  <div id="singlekeys-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="singlekeys-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2 id="singlekeys-title">何個作りますか？</h2>
+      <div class="modal-body">
+        <label for="singlekeys-input">個数 <span class="hint-text">1U のキーを並べます（1〜100）</span>
+          <input type="text" inputmode="numeric" id="singlekeys-input" value="1" autocomplete="off" spellcheck="false" aria-describedby="singlekeys-error">
+        </label>
+        <p id="singlekeys-error" class="hint-text" role="alert" hidden></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-choice="cancel">キャンセル</button>
+        <button type="button" class="btn btn-primary" data-choice="ok">作成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 保存するファイル名 (保存の画面が使えないブラウザ用) -->
+  <div id="savename-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="savename-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2 id="savename-title">ファイル名を付けて保存</h2>
+      <div class="modal-body">
+        <label for="savename-input">ファイル名 <span class="hint-text">.json は自動で付きます。ブラウザのダウンロード先に保存されます</span>
+          <input type="text" id="savename-input" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-choice="cancel">キャンセル</button>
+        <button type="button" class="btn btn-primary" data-choice="ok">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全キーに適用するときの画像キーの確認 -->
+  <div id="apply-all-image-modal" class="modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="apply-all-image-title" aria-describedby="apply-all-image-desc">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h2 id="apply-all-image-title">画像の刻印があるキーはどうしますか？</h2>
+      <p id="apply-all-image-desc" class="hint-text"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-choice="cancel">キャンセル</button>
+        <button type="button" class="btn" data-choice="include">除外しない（全キーに適用）</button>
+        <button type="button" class="btn" data-choice="exclude_all">画像を含むキーをすべて除外</button>
+        <button type="button" class="btn btn-primary" data-choice="exclude">画像のみのキーだけ除外（文字＋画像は対象）</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

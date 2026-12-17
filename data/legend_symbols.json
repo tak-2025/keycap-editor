@@ -1,0 +1,332 @@
+{
+ "_comment": "刻印の記号のパレット。分類 (category) ごとのタブで出す。どの記号も、DejaVu Sans か、代わりのフォント (Noto Sans Symbols 2 / Noto Sans Symbols) のどれかに字がある (backend/tests/test_legend_symbols.py が、1文字ずつ刻印を作って欠け字になっていないことを確かめる)。",
+ "categories": [
+  "修飾キー",
+  "編集",
+  "矢印・移動",
+  "メディア",
+  "その他"
+ ],
+ "symbols": [
+  {
+   "char": "⌘",
+   "name": "Command",
+   "category": "修飾キー"
+  },
+  {
+   "char": "⌥",
+   "name": "Option / Alt",
+   "category": "修飾キー"
+  },
+  {
+   "char": "⌃",
+   "name": "Control",
+   "category": "修飾キー"
+  },
+  {
+   "char": "⇧",
+   "name": "Shift",
+   "category": "修飾キー"
+  },
+  {
+   "char": "⇪",
+   "name": "Caps Lock",
+   "category": "修飾キー"
+  },
+  {
+   "char": "⊞",
+   "name": "Windows",
+   "category": "修飾キー"
+  },
+  {
+   "char": "⎇",
+   "name": "Alt (代替キー)",
+   "category": "修飾キー"
+  },
+  {
+   "char": "⎋",
+   "name": "Esc",
+   "category": "編集"
+  },
+  {
+   "char": "⏎",
+   "name": "Return",
+   "category": "編集"
+  },
+  {
+   "char": "⌤",
+   "name": "Enter",
+   "category": "編集"
+  },
+  {
+   "char": "⌫",
+   "name": "Backspace",
+   "category": "編集"
+  },
+  {
+   "char": "⌦",
+   "name": "Delete",
+   "category": "編集"
+  },
+  {
+   "char": "⇥",
+   "name": "Tab",
+   "category": "編集"
+  },
+  {
+   "char": "⇤",
+   "name": "逆 Tab",
+   "category": "編集"
+  },
+  {
+   "char": "␣",
+   "name": "Space",
+   "category": "編集"
+  },
+  {
+   "char": "⌧",
+   "name": "クリア",
+   "category": "編集"
+  },
+  {
+   "char": "✂",
+   "name": "切り取り",
+   "category": "編集"
+  },
+  {
+   "char": "↩",
+   "name": "やり直し (戻る)",
+   "category": "編集"
+  },
+  {
+   "char": "↪",
+   "name": "進む",
+   "category": "編集"
+  },
+  {
+   "char": "↶",
+   "name": "元に戻す",
+   "category": "編集"
+  },
+  {
+   "char": "↷",
+   "name": "やり直す",
+   "category": "編集"
+  },
+  {
+   "char": "←",
+   "name": "左",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "↑",
+   "name": "上",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "→",
+   "name": "右",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "↓",
+   "name": "下",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "⇞",
+   "name": "Page Up",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "⇟",
+   "name": "Page Down",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "⇱",
+   "name": "Home",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "⇲",
+   "name": "End",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "↖",
+   "name": "左上",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "↘",
+   "name": "右下",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "⇄",
+   "name": "左右に入れ替え",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "⇅",
+   "name": "上下に入れ替え",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "◀",
+   "name": "左 (塗り)",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "▶",
+   "name": "右 (塗り)",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "▲",
+   "name": "上 (塗り)",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "▼",
+   "name": "下 (塗り)",
+   "category": "矢印・移動"
+  },
+  {
+   "char": "⏯",
+   "name": "再生 / 一時停止",
+   "category": "メディア"
+  },
+  {
+   "char": "⏸",
+   "name": "一時停止",
+   "category": "メディア"
+  },
+  {
+   "char": "⏹",
+   "name": "停止",
+   "category": "メディア"
+  },
+  {
+   "char": "⏺",
+   "name": "録音",
+   "category": "メディア"
+  },
+  {
+   "char": "⏮",
+   "name": "前の曲",
+   "category": "メディア"
+  },
+  {
+   "char": "⏭",
+   "name": "次の曲",
+   "category": "メディア"
+  },
+  {
+   "char": "⏪",
+   "name": "早戻し",
+   "category": "メディア"
+  },
+  {
+   "char": "⏩",
+   "name": "早送り",
+   "category": "メディア"
+  },
+  {
+   "char": "⏏",
+   "name": "Eject",
+   "category": "メディア"
+  },
+  {
+   "char": "♪",
+   "name": "音楽",
+   "category": "メディア"
+  },
+  {
+   "char": "🔇",
+   "name": "ミュート",
+   "category": "メディア"
+  },
+  {
+   "char": "🔈",
+   "name": "音量 小",
+   "category": "メディア"
+  },
+  {
+   "char": "🔉",
+   "name": "音量 中",
+   "category": "メディア"
+  },
+  {
+   "char": "🔊",
+   "name": "音量 大",
+   "category": "メディア"
+  },
+  {
+   "char": "☀",
+   "name": "明るさ",
+   "category": "その他"
+  },
+  {
+   "char": "⚙",
+   "name": "設定",
+   "category": "その他"
+  },
+  {
+   "char": "⏻",
+   "name": "電源",
+   "category": "その他"
+  },
+  {
+   "char": "⏼",
+   "name": "電源 (スリープ)",
+   "category": "その他"
+  },
+  {
+   "char": "⌨",
+   "name": "キーボード",
+   "category": "その他"
+  },
+  {
+   "char": "☰",
+   "name": "メニュー",
+   "category": "その他"
+  },
+  {
+   "char": "⚡",
+   "name": "稲妻",
+   "category": "その他"
+  },
+  {
+   "char": "🔒",
+   "name": "ロック",
+   "category": "その他"
+  },
+  {
+   "char": "🔓",
+   "name": "ロック解除",
+   "category": "その他"
+  },
+  {
+   "char": "⌛",
+   "name": "砂時計",
+   "category": "その他"
+  },
+  {
+   "char": "☎",
+   "name": "電話",
+   "category": "その他"
+  },
+  {
+   "char": "✉",
+   "name": "メール",
+   "category": "その他"
+  },
+  {
+   "char": "🖱",
+   "name": "マウス",
+   "category": "その他"
+  }
+ ]
+}

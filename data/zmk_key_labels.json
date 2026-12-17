@@ -1,0 +1,1703 @@
+{
+  "A": {
+    "label": "A",
+    "aliases": []
+  },
+  "B": {
+    "label": "B",
+    "aliases": []
+  },
+  "C": {
+    "label": "C",
+    "aliases": []
+  },
+  "D": {
+    "label": "D",
+    "aliases": []
+  },
+  "E": {
+    "label": "E",
+    "aliases": []
+  },
+  "F": {
+    "label": "F",
+    "aliases": []
+  },
+  "G": {
+    "label": "G",
+    "aliases": []
+  },
+  "H": {
+    "label": "H",
+    "aliases": []
+  },
+  "I": {
+    "label": "I",
+    "aliases": []
+  },
+  "J": {
+    "label": "J",
+    "aliases": []
+  },
+  "K": {
+    "label": "K",
+    "aliases": []
+  },
+  "L": {
+    "label": "L",
+    "aliases": []
+  },
+  "M": {
+    "label": "M",
+    "aliases": []
+  },
+  "N": {
+    "label": "N",
+    "aliases": []
+  },
+  "O": {
+    "label": "O",
+    "aliases": []
+  },
+  "P": {
+    "label": "P",
+    "aliases": []
+  },
+  "Q": {
+    "label": "Q",
+    "aliases": []
+  },
+  "R": {
+    "label": "R",
+    "aliases": []
+  },
+  "S": {
+    "label": "S",
+    "aliases": []
+  },
+  "T": {
+    "label": "T",
+    "aliases": []
+  },
+  "U": {
+    "label": "U",
+    "aliases": []
+  },
+  "V": {
+    "label": "V",
+    "aliases": []
+  },
+  "W": {
+    "label": "W",
+    "aliases": []
+  },
+  "X": {
+    "label": "X",
+    "aliases": []
+  },
+  "Y": {
+    "label": "Y",
+    "aliases": []
+  },
+  "Z": {
+    "label": "Z",
+    "aliases": []
+  },
+  "NUMBER_1": {
+    "label": "1",
+    "aliases": [
+      "N1"
+    ]
+  },
+  "NUMBER_2": {
+    "label": "2",
+    "aliases": [
+      "N2"
+    ]
+  },
+  "NUMBER_3": {
+    "label": "3",
+    "aliases": [
+      "N3"
+    ]
+  },
+  "NUMBER_4": {
+    "label": "4",
+    "aliases": [
+      "N4"
+    ]
+  },
+  "NUMBER_5": {
+    "label": "5",
+    "aliases": [
+      "N5"
+    ]
+  },
+  "NUMBER_6": {
+    "label": "6",
+    "aliases": [
+      "N6"
+    ]
+  },
+  "NUMBER_7": {
+    "label": "7",
+    "aliases": [
+      "N7"
+    ]
+  },
+  "NUMBER_8": {
+    "label": "8",
+    "aliases": [
+      "N8"
+    ]
+  },
+  "NUMBER_9": {
+    "label": "9",
+    "aliases": [
+      "N9"
+    ]
+  },
+  "NUMBER_0": {
+    "label": "0",
+    "aliases": [
+      "N0"
+    ]
+  },
+  "EXCLAMATION": {
+    "label": "!",
+    "aliases": [
+      "EXCL"
+    ]
+  },
+  "AT_SIGN": {
+    "label": "@",
+    "aliases": [
+      "AT"
+    ]
+  },
+  "HASH": {
+    "label": "#",
+    "aliases": [
+      "POUND"
+    ]
+  },
+  "DOLLAR": {
+    "label": "$",
+    "aliases": [
+      "DLLR"
+    ]
+  },
+  "PERCENT": {
+    "label": "%",
+    "aliases": [
+      "PRCNT"
+    ]
+  },
+  "CARET": {
+    "label": "^",
+    "aliases": []
+  },
+  "AMPERSAND": {
+    "label": "&",
+    "aliases": [
+      "AMPS"
+    ]
+  },
+  "ASTERISK": {
+    "label": "*",
+    "aliases": [
+      "ASTRK",
+      "STAR"
+    ]
+  },
+  "LEFT_PARENTHESIS": {
+    "label": "(",
+    "aliases": [
+      "LPAR"
+    ]
+  },
+  "RIGHT_PARENTHESIS": {
+    "label": ")",
+    "aliases": [
+      "RPAR"
+    ]
+  },
+  "EQUAL": {
+    "label": "=",
+    "aliases": []
+  },
+  "PLUS": {
+    "label": "+",
+    "aliases": []
+  },
+  "MINUS": {
+    "label": "-",
+    "aliases": []
+  },
+  "UNDERSCORE": {
+    "label": "_",
+    "aliases": [
+      "UNDER"
+    ]
+  },
+  "SLASH": {
+    "label": "/",
+    "aliases": [
+      "FSLH"
+    ]
+  },
+  "QUESTION": {
+    "label": "?",
+    "aliases": [
+      "QMARK"
+    ]
+  },
+  "BACKSLASH": {
+    "label": "\\",
+    "aliases": [
+      "BSLH"
+    ]
+  },
+  "PIPE": {
+    "label": "|",
+    "aliases": []
+  },
+  "NON_US_BACKSLASH": {
+    "label": "\\",
+    "aliases": [
+      "NON_US_BSLH",
+      "NUBS"
+    ]
+  },
+  "PIPE2": {
+    "label": "|",
+    "aliases": []
+  },
+  "SEMICOLON": {
+    "label": ";",
+    "aliases": [
+      "SEMI"
+    ]
+  },
+  "COLON": {
+    "label": ":",
+    "aliases": []
+  },
+  "SINGLE_QUOTE": {
+    "label": "'",
+    "aliases": [
+      "SQT",
+      "APOSTROPHE",
+      "APOS"
+    ]
+  },
+  "DOUBLE_QUOTES": {
+    "label": "\"",
+    "aliases": [
+      "DQT"
+    ]
+  },
+  "COMMA": {
+    "label": ",",
+    "aliases": []
+  },
+  "LESS_THAN": {
+    "label": "<",
+    "aliases": [
+      "LT"
+    ]
+  },
+  "PERIOD": {
+    "label": ".",
+    "aliases": [
+      "DOT"
+    ]
+  },
+  "GREATER_THAN": {
+    "label": ">",
+    "aliases": [
+      "GT"
+    ]
+  },
+  "LEFT_BRACKET": {
+    "label": "[",
+    "aliases": [
+      "LBKT"
+    ]
+  },
+  "LEFT_BRACE": {
+    "label": "{",
+    "aliases": [
+      "LBRC"
+    ]
+  },
+  "RIGHT_BRACKET": {
+    "label": "]",
+    "aliases": [
+      "RBKT"
+    ]
+  },
+  "RIGHT_BRACE": {
+    "label": "}",
+    "aliases": [
+      "RBRC"
+    ]
+  },
+  "GRAVE": {
+    "label": "`",
+    "aliases": []
+  },
+  "TILDE": {
+    "label": "~",
+    "aliases": []
+  },
+  "NON_US_HASH": {
+    "label": "#",
+    "aliases": [
+      "NUHS"
+    ]
+  },
+  "TILDE2": {
+    "label": "~",
+    "aliases": []
+  },
+  "ESCAPE": {
+    "label": "Esc",
+    "aliases": [
+      "ESC"
+    ]
+  },
+  "RETURN": {
+    "label": "Enter",
+    "aliases": [
+      "ENTER",
+      "RET"
+    ]
+  },
+  "RETURN2": {
+    "label": "Enter",
+    "aliases": [
+      "RET2"
+    ]
+  },
+  "SPACE": {
+    "label": "Space",
+    "aliases": [
+      "SPC"
+    ]
+  },
+  "TAB": {
+    "label": "Tab",
+    "aliases": []
+  },
+  "BACKSPACE": {
+    "label": "BS",
+    "aliases": [
+      "BSPC"
+    ]
+  },
+  "DELETE": {
+    "label": "Del",
+    "aliases": [
+      "DEL"
+    ]
+  },
+  "INSERT": {
+    "label": "Ins",
+    "aliases": [
+      "INS"
+    ]
+  },
+  "HOME": {
+    "label": "Home",
+    "aliases": []
+  },
+  "END": {
+    "label": "End",
+    "aliases": []
+  },
+  "PAGE_UP": {
+    "label": "PgUp",
+    "aliases": [
+      "PG_UP"
+    ]
+  },
+  "PAGE_DOWN": {
+    "label": "PgDn",
+    "aliases": [
+      "PG_DN"
+    ]
+  },
+  "UP_ARROW": {
+    "label": "↑",
+    "aliases": [
+      "UP"
+    ]
+  },
+  "DOWN_ARROW": {
+    "label": "↓",
+    "aliases": [
+      "DOWN"
+    ]
+  },
+  "LEFT_ARROW": {
+    "label": "←",
+    "aliases": [
+      "LEFT"
+    ]
+  },
+  "RIGHT_ARROW": {
+    "label": "→",
+    "aliases": [
+      "RIGHT"
+    ]
+  },
+  "K_APPLICATION": {
+    "label": "Menu",
+    "aliases": [
+      "K_APP",
+      "K_CONTEXT_MENU",
+      "K_CMENU"
+    ]
+  },
+  "CAPSLOCK": {
+    "label": "Caps",
+    "aliases": [
+      "CAPS",
+      "CLCK"
+    ]
+  },
+  "LOCKING_CAPS": {
+    "label": "LCaps",
+    "aliases": [
+      "LCAPS"
+    ]
+  },
+  "SCROLLLOCK": {
+    "label": "ScrLk",
+    "aliases": [
+      "SLCK"
+    ]
+  },
+  "LOCKING_SCROLL": {
+    "label": "LScrLk",
+    "aliases": [
+      "LSLCK"
+    ]
+  },
+  "LOCKING_NUM": {
+    "label": "LNumLk",
+    "aliases": [
+      "LNLCK"
+    ]
+  },
+  "F1": {
+    "label": "F1",
+    "aliases": []
+  },
+  "F2": {
+    "label": "F2",
+    "aliases": []
+  },
+  "F3": {
+    "label": "F3",
+    "aliases": []
+  },
+  "F4": {
+    "label": "F4",
+    "aliases": []
+  },
+  "F5": {
+    "label": "F5",
+    "aliases": []
+  },
+  "F6": {
+    "label": "F6",
+    "aliases": []
+  },
+  "F7": {
+    "label": "F7",
+    "aliases": []
+  },
+  "F8": {
+    "label": "F8",
+    "aliases": []
+  },
+  "F9": {
+    "label": "F9",
+    "aliases": []
+  },
+  "F10": {
+    "label": "F10",
+    "aliases": []
+  },
+  "F11": {
+    "label": "F11",
+    "aliases": []
+  },
+  "F12": {
+    "label": "F12",
+    "aliases": []
+  },
+  "F13": {
+    "label": "F13",
+    "aliases": []
+  },
+  "F14": {
+    "label": "F14",
+    "aliases": []
+  },
+  "F15": {
+    "label": "F15",
+    "aliases": []
+  },
+  "F16": {
+    "label": "F16",
+    "aliases": []
+  },
+  "F17": {
+    "label": "F17",
+    "aliases": []
+  },
+  "F18": {
+    "label": "F18",
+    "aliases": []
+  },
+  "F19": {
+    "label": "F19",
+    "aliases": []
+  },
+  "F20": {
+    "label": "F20",
+    "aliases": []
+  },
+  "F21": {
+    "label": "F21",
+    "aliases": []
+  },
+  "F22": {
+    "label": "F22",
+    "aliases": []
+  },
+  "F23": {
+    "label": "F23",
+    "aliases": []
+  },
+  "F24": {
+    "label": "F24",
+    "aliases": []
+  },
+  "INTERNATIONAL_1": {
+    "label": "ろ",
+    "aliases": [
+      "INT1",
+      "INT_RO"
+    ]
+  },
+  "INTERNATIONAL_2": {
+    "label": "かな",
+    "aliases": [
+      "INT2",
+      "INT_KATAKANAHIRAGANA",
+      "INT_KANA"
+    ]
+  },
+  "INTERNATIONAL_3": {
+    "label": "¥",
+    "aliases": [
+      "INT3",
+      "INT_YEN"
+    ]
+  },
+  "INTERNATIONAL_4": {
+    "label": "変換",
+    "aliases": [
+      "INT4",
+      "INT_HENKAN"
+    ]
+  },
+  "INTERNATIONAL_5": {
+    "label": "無変換",
+    "aliases": [
+      "INT5",
+      "INT_MUHENKAN"
+    ]
+  },
+  "INTERNATIONAL_6": {
+    "label": ",",
+    "aliases": [
+      "INT6",
+      "INT_KPJPCOMMA"
+    ]
+  },
+  "INTERNATIONAL_7": {
+    "label": "Int7",
+    "aliases": [
+      "INT7"
+    ]
+  },
+  "INTERNATIONAL_8": {
+    "label": "Int8",
+    "aliases": [
+      "INT8"
+    ]
+  },
+  "INTERNATIONAL_9": {
+    "label": "Int9",
+    "aliases": [
+      "INT9"
+    ]
+  },
+  "LANGUAGE_1": {
+    "label": "英数",
+    "aliases": [
+      "LANG1",
+      "LANG_HANGEUL"
+    ]
+  },
+  "LANGUAGE_2": {
+    "label": "かな",
+    "aliases": [
+      "LANG2",
+      "LANG_HANJA"
+    ]
+  },
+  "LANGUAGE_3": {
+    "label": "カタカナ",
+    "aliases": [
+      "LANG3",
+      "LANG_KATAKANA"
+    ]
+  },
+  "LANGUAGE_4": {
+    "label": "ひらがな",
+    "aliases": [
+      "LANG4",
+      "LANG_HIRAGANA"
+    ]
+  },
+  "LANGUAGE_5": {
+    "label": "半/全",
+    "aliases": [
+      "LANG5",
+      "LANG_ZENKAKUHANKAKU"
+    ]
+  },
+  "LANGUAGE_6": {
+    "label": "Lang6",
+    "aliases": [
+      "LANG6"
+    ]
+  },
+  "LANGUAGE_7": {
+    "label": "Lang7",
+    "aliases": [
+      "LANG7"
+    ]
+  },
+  "LANGUAGE_8": {
+    "label": "Lang8",
+    "aliases": [
+      "LANG8"
+    ]
+  },
+  "LANGUAGE_9": {
+    "label": "Lang9",
+    "aliases": [
+      "LANG9"
+    ]
+  },
+  "PRINTSCREEN": {
+    "label": "PrtSc",
+    "aliases": [
+      "PSCRN"
+    ]
+  },
+  "PAUSE_BREAK": {
+    "label": "Pause",
+    "aliases": []
+  },
+  "ALT_ERASE": {
+    "label": "AltErs",
+    "aliases": []
+  },
+  "SYSREQ": {
+    "label": "SysRq",
+    "aliases": [
+      "ATTENTION"
+    ]
+  },
+  "K_CANCEL": {
+    "label": "Cancel",
+    "aliases": []
+  },
+  "CLEAR": {
+    "label": "Clear",
+    "aliases": []
+  },
+  "CLEAR_AGAIN": {
+    "label": "ClrAgn",
+    "aliases": []
+  },
+  "CRSEL": {
+    "label": "CrSel",
+    "aliases": []
+  },
+  "PRIOR": {
+    "label": "Prior",
+    "aliases": []
+  },
+  "SEPARATOR": {
+    "label": "Sep",
+    "aliases": []
+  },
+  "OUT": {
+    "label": "Out",
+    "aliases": []
+  },
+  "OPER": {
+    "label": "Oper",
+    "aliases": []
+  },
+  "EXSEL": {
+    "label": "ExSel",
+    "aliases": []
+  },
+  "K_EDIT": {
+    "label": "Edit",
+    "aliases": []
+  },
+  "LEFT_SHIFT": {
+    "label": "Shift",
+    "aliases": [
+      "LSHIFT",
+      "LSHFT"
+    ]
+  },
+  "RIGHT_SHIFT": {
+    "label": "Shift",
+    "aliases": [
+      "RSHIFT",
+      "RSHFT"
+    ]
+  },
+  "LEFT_CONTROL": {
+    "label": "Ctrl",
+    "aliases": [
+      "LCTRL"
+    ]
+  },
+  "RIGHT_CONTROL": {
+    "label": "Ctrl",
+    "aliases": [
+      "RCTRL"
+    ]
+  },
+  "LEFT_ALT": {
+    "label": "Alt",
+    "aliases": [
+      "LALT"
+    ]
+  },
+  "RIGHT_ALT": {
+    "label": "Alt",
+    "aliases": [
+      "RALT"
+    ]
+  },
+  "LEFT_GUI": {
+    "label": "Win",
+    "aliases": [
+      "LGUI",
+      "LEFT_WIN",
+      "LWIN",
+      "LEFT_COMMAND",
+      "LCMD",
+      "LEFT_META",
+      "LMETA"
+    ]
+  },
+  "RIGHT_GUI": {
+    "label": "Win",
+    "aliases": [
+      "RGUI",
+      "RIGHT_WIN",
+      "RWIN",
+      "RIGHT_COMMAND",
+      "RCMD",
+      "RIGHT_META",
+      "RMETA"
+    ]
+  },
+  "KP_NUMLOCK": {
+    "label": "NumLk",
+    "aliases": [
+      "KP_NUM",
+      "KP_NLCK"
+    ]
+  },
+  "KP_CLEAR": {
+    "label": "Clear",
+    "aliases": []
+  },
+  "CLEAR2": {
+    "label": "Clear",
+    "aliases": []
+  },
+  "KP_ENTER": {
+    "label": "KPEnt",
+    "aliases": []
+  },
+  "KP_NUMBER_1": {
+    "label": "KP1",
+    "aliases": [
+      "KP_N1"
+    ]
+  },
+  "KP_NUMBER_2": {
+    "label": "KP2",
+    "aliases": [
+      "KP_N2"
+    ]
+  },
+  "KP_NUMBER_3": {
+    "label": "KP3",
+    "aliases": [
+      "KP_N3"
+    ]
+  },
+  "KP_NUMBER_4": {
+    "label": "KP4",
+    "aliases": [
+      "KP_N4"
+    ]
+  },
+  "KP_NUMBER_5": {
+    "label": "KP5",
+    "aliases": [
+      "KP_N5"
+    ]
+  },
+  "KP_NUMBER_6": {
+    "label": "KP6",
+    "aliases": [
+      "KP_N6"
+    ]
+  },
+  "KP_NUMBER_7": {
+    "label": "KP7",
+    "aliases": [
+      "KP_N7"
+    ]
+  },
+  "KP_NUMBER_8": {
+    "label": "KP8",
+    "aliases": [
+      "KP_N8"
+    ]
+  },
+  "KP_NUMBER_9": {
+    "label": "KP9",
+    "aliases": [
+      "KP_N9"
+    ]
+  },
+  "KP_NUMBER_0": {
+    "label": "KP0",
+    "aliases": [
+      "KP_N0"
+    ]
+  },
+  "KP_PLUS": {
+    "label": "KP+",
+    "aliases": []
+  },
+  "KP_MINUS": {
+    "label": "KP-",
+    "aliases": [
+      "KP_SUBTRACT"
+    ]
+  },
+  "KP_MULTIPLY": {
+    "label": "KP*",
+    "aliases": [
+      "KP_ASTERISK"
+    ]
+  },
+  "KP_DIVIDE": {
+    "label": "KP/",
+    "aliases": [
+      "KP_SLASH"
+    ]
+  },
+  "KP_EQUAL": {
+    "label": "KP=",
+    "aliases": []
+  },
+  "KP_EQUAL_AS400": {
+    "label": "KP=",
+    "aliases": []
+  },
+  "KP_DOT": {
+    "label": "KP.",
+    "aliases": []
+  },
+  "KP_COMMA": {
+    "label": "KP,",
+    "aliases": []
+  },
+  "KP_LEFT_PARENTHESIS": {
+    "label": "KP(",
+    "aliases": [
+      "KP_LPAR"
+    ]
+  },
+  "KP_RIGHT_PARENTHESIS": {
+    "label": "KP)",
+    "aliases": [
+      "KP_RPAR"
+    ]
+  },
+  "C_AC_CUT": {
+    "label": "Cut",
+    "aliases": []
+  },
+  "K_CUT": {
+    "label": "Cut",
+    "aliases": []
+  },
+  "C_AC_COPY": {
+    "label": "Copy",
+    "aliases": []
+  },
+  "K_COPY": {
+    "label": "Copy",
+    "aliases": []
+  },
+  "C_AC_PASTE": {
+    "label": "Paste",
+    "aliases": []
+  },
+  "K_PASTE": {
+    "label": "Paste",
+    "aliases": []
+  },
+  "C_AC_UNDO": {
+    "label": "Undo",
+    "aliases": []
+  },
+  "K_UNDO": {
+    "label": "Undo",
+    "aliases": []
+  },
+  "C_AC_REDO": {
+    "label": "Redo",
+    "aliases": []
+  },
+  "K_AGAIN": {
+    "label": "Redo",
+    "aliases": [
+      "K_REDO"
+    ]
+  },
+  "C_VOLUME_UP": {
+    "label": "Vol+",
+    "aliases": [
+      "C_VOL_UP"
+    ]
+  },
+  "K_VOLUME_UP": {
+    "label": "Vol+",
+    "aliases": [
+      "K_VOL_UP"
+    ]
+  },
+  "C_VOLUME_DOWN": {
+    "label": "Vol-",
+    "aliases": [
+      "C_VOL_DN"
+    ]
+  },
+  "K_VOLUME_DOWN": {
+    "label": "Vol-",
+    "aliases": [
+      "K_VOL_DN"
+    ]
+  },
+  "C_MUTE": {
+    "label": "Mute",
+    "aliases": []
+  },
+  "K_MUTE": {
+    "label": "Mute",
+    "aliases": []
+  },
+  "C_BASS_BOOST": {
+    "label": "Bass+",
+    "aliases": []
+  },
+  "C_BRIGHTNESS_INC": {
+    "label": "Bri+",
+    "aliases": [
+      "C_BRI_INC",
+      "C_BRI_UP"
+    ]
+  },
+  "C_BRIGHTNESS_DEC": {
+    "label": "Bri-",
+    "aliases": [
+      "C_BRI_DEC",
+      "C_BRI_DN"
+    ]
+  },
+  "C_BRIGHTNESS_MINIMUM": {
+    "label": "BriMin",
+    "aliases": [
+      "C_BRI_MIN"
+    ]
+  },
+  "C_BRIGHTNESS_MAXIMUM": {
+    "label": "BriMax",
+    "aliases": [
+      "C_BRI_MAX"
+    ]
+  },
+  "C_BRIGHTNESS_AUTO": {
+    "label": "BriAut",
+    "aliases": [
+      "C_BRI_AUTO"
+    ]
+  },
+  "C_BACKLIGHT_TOGGLE": {
+    "label": "BkLt",
+    "aliases": [
+      "C_BKLT_TOG"
+    ]
+  },
+  "C_PIP": {
+    "label": "PiP",
+    "aliases": []
+  },
+  "C_RECORD": {
+    "label": "Rec",
+    "aliases": [
+      "C_REC"
+    ]
+  },
+  "C_PLAY": {
+    "label": "Play",
+    "aliases": []
+  },
+  "C_PLAY_PAUSE": {
+    "label": "Play",
+    "aliases": [
+      "C_PP"
+    ]
+  },
+  "K_PLAY_PAUSE": {
+    "label": "Play",
+    "aliases": [
+      "K_PP"
+    ]
+  },
+  "C_PAUSE": {
+    "label": "Pause",
+    "aliases": []
+  },
+  "C_STOP": {
+    "label": "Stop",
+    "aliases": []
+  },
+  "C_STOP_EJECT": {
+    "label": "Eject",
+    "aliases": []
+  },
+  "C_EJECT": {
+    "label": "Eject",
+    "aliases": []
+  },
+  "K_EJECT": {
+    "label": "Eject",
+    "aliases": []
+  },
+  "C_NEXT": {
+    "label": "Next",
+    "aliases": []
+  },
+  "K_NEXT": {
+    "label": "Next",
+    "aliases": []
+  },
+  "C_PREVIOUS": {
+    "label": "Prev",
+    "aliases": [
+      "C_PREV"
+    ]
+  },
+  "K_PREVIOUS": {
+    "label": "Prev",
+    "aliases": [
+      "K_PREV"
+    ]
+  },
+  "C_FAST_FORWARD": {
+    "label": "FF",
+    "aliases": [
+      "C_FF"
+    ]
+  },
+  "C_REWIND": {
+    "label": "Rew",
+    "aliases": [
+      "C_RW"
+    ]
+  },
+  "C_REPEAT": {
+    "label": "Repeat",
+    "aliases": []
+  },
+  "C_RANDOM_PLAY": {
+    "label": "Shuf",
+    "aliases": [
+      "C_SHUFFLE"
+    ]
+  },
+  "C_CAPTIONS": {
+    "label": "CC",
+    "aliases": [
+      "C_SUBTITLES"
+    ]
+  },
+  "C_SNAPSHOT": {
+    "label": "Snap",
+    "aliases": []
+  },
+  "C_MENU": {
+    "label": "Menu",
+    "aliases": []
+  },
+  "K_MENU": {
+    "label": "Menu",
+    "aliases": []
+  },
+  "C_AC_REFRESH": {
+    "label": "Reload",
+    "aliases": []
+  },
+  "K_REFRESH": {
+    "label": "Reload",
+    "aliases": []
+  },
+  "C_AC_STOP": {
+    "label": "Stop",
+    "aliases": []
+  },
+  "K_STOP": {
+    "label": "Stop",
+    "aliases": []
+  },
+  "C_AC_FORWARD": {
+    "label": "Fwd",
+    "aliases": []
+  },
+  "K_FORWARD": {
+    "label": "Fwd",
+    "aliases": []
+  },
+  "C_AC_BACK": {
+    "label": "Back",
+    "aliases": []
+  },
+  "K_BACK": {
+    "label": "Back",
+    "aliases": []
+  },
+  "C_AC_HOME": {
+    "label": "Home",
+    "aliases": []
+  },
+  "C_AC_BOOKMARKS": {
+    "label": "BkMk",
+    "aliases": [
+      "C_AC_FAVORITES",
+      "C_AC_FAVOURITES"
+    ]
+  },
+  "C_AC_NEW": {
+    "label": "New",
+    "aliases": []
+  },
+  "C_AC_OPEN": {
+    "label": "Open",
+    "aliases": []
+  },
+  "C_AC_SAVE": {
+    "label": "Save",
+    "aliases": []
+  },
+  "C_AC_CLOSE": {
+    "label": "Close",
+    "aliases": []
+  },
+  "C_AC_EXIT": {
+    "label": "Exit",
+    "aliases": []
+  },
+  "C_AC_PRINT": {
+    "label": "Print",
+    "aliases": []
+  },
+  "C_AC_FIND": {
+    "label": "Find",
+    "aliases": []
+  },
+  "K_FIND": {
+    "label": "Find",
+    "aliases": []
+  },
+  "C_AC_SEARCH": {
+    "label": "Search",
+    "aliases": []
+  },
+  "C_AC_ZOOM_IN": {
+    "label": "Zoom+",
+    "aliases": []
+  },
+  "C_AC_ZOOM_OUT": {
+    "label": "Zoom-",
+    "aliases": []
+  },
+  "C_AC_ZOOM": {
+    "label": "Zoom",
+    "aliases": []
+  },
+  "C_AC_SCROLL_UP": {
+    "label": "ScrUp",
+    "aliases": []
+  },
+  "C_AC_SCROLL_DOWN": {
+    "label": "ScrDn",
+    "aliases": []
+  },
+  "C_VOICE_COMMAND": {
+    "label": "Voice",
+    "aliases": []
+  },
+  "C_AC_NEXT_KEYBOARD_LAYOUT_SELECT": {
+    "label": "Globe",
+    "aliases": [
+      "GLOBE"
+    ]
+  },
+  "C_AL_MY_COMPUTER": {
+    "label": "PC",
+    "aliases": []
+  },
+  "C_AL_DOCUMENTS": {
+    "label": "Docs",
+    "aliases": [
+      "C_AL_DOCS"
+    ]
+  },
+  "C_AL_FILE_BROWSER": {
+    "label": "Files",
+    "aliases": [
+      "C_AL_FILES"
+    ]
+  },
+  "C_AL_WWW": {
+    "label": "Web",
+    "aliases": []
+  },
+  "K_WWW": {
+    "label": "Web",
+    "aliases": []
+  },
+  "C_AL_EMAIL": {
+    "label": "Mail",
+    "aliases": [
+      "C_AL_MAIL"
+    ]
+  },
+  "C_AL_NETWORK_CHAT": {
+    "label": "Chat",
+    "aliases": [
+      "C_AL_CHAT"
+    ]
+  },
+  "C_AL_CALENDAR": {
+    "label": "Cal",
+    "aliases": [
+      "C_AL_CAL"
+    ]
+  },
+  "C_AL_AUDIO_BROWSER": {
+    "label": "Music",
+    "aliases": [
+      "C_AL_AUDIO",
+      "C_AL_MUSIC"
+    ]
+  },
+  "C_AL_CALCULATOR": {
+    "label": "Calc",
+    "aliases": [
+      "C_AL_CALC"
+    ]
+  },
+  "K_CALCULATOR": {
+    "label": "Calc",
+    "aliases": [
+      "K_CALC"
+    ]
+  },
+  "C_AL_CONTROL_PANEL": {
+    "label": "Config",
+    "aliases": []
+  },
+  "C_AL_HELP": {
+    "label": "Help",
+    "aliases": []
+  },
+  "K_HELP": {
+    "label": "Help",
+    "aliases": []
+  },
+  "C_HELP": {
+    "label": "Help",
+    "aliases": []
+  },
+  "C_POWER": {
+    "label": "Power",
+    "aliases": [
+      "C_PWR"
+    ]
+  },
+  "K_POWER": {
+    "label": "Power",
+    "aliases": [
+      "K_PWR"
+    ]
+  },
+  "C_RESET": {
+    "label": "Reset",
+    "aliases": []
+  },
+  "C_SLEEP": {
+    "label": "Sleep",
+    "aliases": []
+  },
+  "K_SLEEP": {
+    "label": "Sleep",
+    "aliases": []
+  },
+  "C_AL_LOGOFF": {
+    "label": "Logoff",
+    "aliases": []
+  },
+  "C_AL_LOCK": {
+    "label": "Lock",
+    "aliases": [
+      "C_AL_SCREENSAVER",
+      "C_AL_COFFEE"
+    ]
+  },
+  "K_LOCK": {
+    "label": "Lock",
+    "aliases": [
+      "K_SCREENSAVER",
+      "K_COFFEE"
+    ]
+  },
+  "SYSTEM_POWER": {
+    "label": "Power",
+    "aliases": [
+      "SYS_PWR"
+    ]
+  },
+  "SYSTEM_SLEEP": {
+    "label": "Sleep",
+    "aliases": [
+      "SYS_SLEEP"
+    ]
+  },
+  "SYSTEM_WAKE_UP": {
+    "label": "Wake",
+    "aliases": [
+      "SYS_WAKE"
+    ]
+  },
+  "K_EXECUTE": {
+    "label": "Exec",
+    "aliases": [
+      "K_EXEC"
+    ]
+  },
+  "K_SELECT": {
+    "label": "Select",
+    "aliases": []
+  },
+  "C_SLEEP_MODE": {
+    "label": "Sleep",
+    "aliases": []
+  },
+  "C_MENU_PICK": {
+    "label": "Pick",
+    "aliases": [
+      "C_MENU_SELECT"
+    ]
+  },
+  "C_MENU_UP": {
+    "label": "Menu↑",
+    "aliases": []
+  },
+  "C_MENU_DOWN": {
+    "label": "Menu↓",
+    "aliases": []
+  },
+  "C_MENU_LEFT": {
+    "label": "Menu←",
+    "aliases": []
+  },
+  "C_MENU_RIGHT": {
+    "label": "Menu→",
+    "aliases": []
+  },
+  "C_MENU_ESCAPE": {
+    "label": "MnuEsc",
+    "aliases": [
+      "C_MENU_ESC"
+    ]
+  },
+  "C_MENU_INCREASE": {
+    "label": "Menu+",
+    "aliases": [
+      "C_MENU_INC"
+    ]
+  },
+  "C_MENU_DECREASE": {
+    "label": "Menu-",
+    "aliases": [
+      "C_MENU_DEC"
+    ]
+  },
+  "C_DATA_ON_SCREEN": {
+    "label": "Data",
+    "aliases": []
+  },
+  "C_RED_BUTTON": {
+    "label": "Red",
+    "aliases": [
+      "C_RED"
+    ]
+  },
+  "C_GREEN_BUTTON": {
+    "label": "Green",
+    "aliases": [
+      "C_GREEN"
+    ]
+  },
+  "C_BLUE_BUTTON": {
+    "label": "Blue",
+    "aliases": [
+      "C_BLUE"
+    ]
+  },
+  "C_YELLOW_BUTTON": {
+    "label": "Yellow",
+    "aliases": [
+      "C_YELLOW"
+    ]
+  },
+  "C_ASPECT": {
+    "label": "Aspect",
+    "aliases": []
+  },
+  "C_MEDIA_STEP": {
+    "label": "Step",
+    "aliases": [
+      "C_MODE_STEP"
+    ]
+  },
+  "C_RECALL_LAST": {
+    "label": "Recall",
+    "aliases": [
+      "C_CHAN_LAST"
+    ]
+  },
+  "C_MEDIA_TV": {
+    "label": "TV",
+    "aliases": []
+  },
+  "C_MEDIA_WWW": {
+    "label": "Web",
+    "aliases": []
+  },
+  "C_MEDIA_DVD": {
+    "label": "DVD",
+    "aliases": []
+  },
+  "C_MEDIA_PHONE": {
+    "label": "Phone",
+    "aliases": []
+  },
+  "C_MEDIA_GAMES": {
+    "label": "Games",
+    "aliases": []
+  },
+  "C_MEDIA_CD": {
+    "label": "CD",
+    "aliases": []
+  },
+  "C_MEDIA_VCR": {
+    "label": "VCR",
+    "aliases": []
+  },
+  "C_MEDIA_TUNER": {
+    "label": "Tuner",
+    "aliases": []
+  },
+  "C_QUIT": {
+    "label": "Quit",
+    "aliases": []
+  },
+  "C_MEDIA_TAPE": {
+    "label": "Tape",
+    "aliases": []
+  },
+  "C_MEDIA_CABLE": {
+    "label": "Cable",
+    "aliases": []
+  },
+  "C_MEDIA_HOME": {
+    "label": "Home",
+    "aliases": []
+  },
+  "C_CHANNEL_INC": {
+    "label": "Ch+",
+    "aliases": [
+      "C_CHAN_INC"
+    ]
+  },
+  "C_CHANNEL_DEC": {
+    "label": "Ch-",
+    "aliases": [
+      "C_CHAN_DEC"
+    ]
+  },
+  "C_MEDIA_VCR_PLUS": {
+    "label": "VCR+",
+    "aliases": []
+  },
+  "C_SLOW_TRACKING": {
+    "label": "SlowTk",
+    "aliases": [
+      "C_SLOW2"
+    ]
+  },
+  "C_SLOW": {
+    "label": "Slow",
+    "aliases": []
+  },
+  "C_AL_WORD": {
+    "label": "Word",
+    "aliases": []
+  },
+  "C_AL_TEXT_EDITOR": {
+    "label": "TextEd",
+    "aliases": []
+  },
+  "C_AL_SPREADSHEET": {
+    "label": "Sheet",
+    "aliases": [
+      "C_AL_SHEET"
+    ]
+  },
+  "C_AL_DATABASE": {
+    "label": "DB",
+    "aliases": [
+      "C_AL_DB"
+    ]
+  },
+  "C_AL_NEWS": {
+    "label": "News",
+    "aliases": []
+  },
+  "C_AL_VOICEMAIL": {
+    "label": "VMail",
+    "aliases": []
+  },
+  "C_AL_JOURNAL": {
+    "label": "Jrnl",
+    "aliases": []
+  },
+  "C_AL_FINANCE": {
+    "label": "Fin",
+    "aliases": []
+  },
+  "C_AL_SPELLCHECK": {
+    "label": "Spell",
+    "aliases": [
+      "C_AL_SPELL"
+    ]
+  },
+  "C_AL_SCREEN_SAVER": {
+    "label": "ScrSvr",
+    "aliases": []
+  },
+  "C_AL_IMAGE_BROWSER": {
+    "label": "Images",
+    "aliases": [
+      "C_AL_IMAGES"
+    ]
+  },
+  "C_AL_MOVIE_BROWSER": {
+    "label": "Movies",
+    "aliases": [
+      "C_AL_MOVIES"
+    ]
+  },
+  "C_AC_PROPERTIES": {
+    "label": "Props",
+    "aliases": [
+      "C_AC_PROPS"
+    ]
+  },
+  "C_AC_GOTO": {
+    "label": "GoTo",
+    "aliases": []
+  },
+  "C_AC_VIEW_TOGGLE": {
+    "label": "View",
+    "aliases": []
+  },
+  "C_AC_EDIT": {
+    "label": "Edit",
+    "aliases": []
+  },
+  "C_AC_CANCEL": {
+    "label": "Cancel",
+    "aliases": []
+  },
+  "C_AC_INSERT": {
+    "label": "Ins",
+    "aliases": [
+      "C_AC_INS"
+    ]
+  },
+  "C_AC_DEL": {
+    "label": "Del",
+    "aliases": []
+  },
+  "C_AC_REPLY": {
+    "label": "Reply",
+    "aliases": []
+  },
+  "C_AC_FORWARD_MAIL": {
+    "label": "FwdML",
+    "aliases": []
+  },
+  "C_AC_SEND": {
+    "label": "Send",
+    "aliases": []
+  }
+}

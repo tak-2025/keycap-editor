@@ -1,0 +1,97 @@
+/* =====================
+   テーマ: light（白）
+   変数の名前は dark.css と同じものをすべて定義する。
+   ===================== */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* 基本の面と文字 */
+  --bg: #f4f4f5;
+  --surface: #ffffff;
+  --surface2: #ececee;
+  --border: #d6d6da;
+  --border-strong: #a8a8ae;
+  --text: #1f1f22;
+  --text-dim: #5c5c63;
+
+  /* 操作できる入力欄 (input / select / textarea / フォントの選択ボタン)。白い面の上でも枠で見分けがつく */
+  --input-bg: #ffffff;
+  --input-text: #1f1f22;
+  --input-border: #76767e;
+  --input-border-hover: #4a4a52;
+  --input-border-focus: #000000;
+  --input-bg-disabled: #e9e9ec;
+  --input-border-disabled: #c4c4ca;
+  --input-text-disabled: #64646b;
+  --input-placeholder: #6b6b72;
+
+  /* アクセント（モノトーン寄り） */
+  --accent: #2a2a2e;
+  --accent-hover: #000000;
+  --accent-text: #ffffff;
+  --danger: #b42318;
+
+  /* キーボードの図（Canvas 側は JS で色を持つ。ここは CSS 側の参照用） */
+  --key-default: #e4e4e7;
+  --key-hover: #dcdce0;
+  --key-selected: #c8c8ce;
+  --key-border: #a8a8ae;
+  --key-selected-border: #2a2a2e;
+
+  /* 状態バッジ・ステータス */
+  --ok-bg: #e6f2e9;
+  --ok-text: #1e5a2e;
+  --ok-border: #b5d6bd;
+  --error-bg: #f8e6e6;
+  --error-text: #8f1c1c;
+  --error-border: #e0b4b4;
+  --warn-bg: #fbf3d9;
+  --warn-text: #6b4e00;
+  --warn-border: #e3cf8a;
+  --status-ok: #1e6a34;
+
+  /* 寸法の説明図 */
+  --dim-line: #8a8a92;
+  --dim-highlight: #c2410c;
+  --dim-highlight-bg: #fde9d9;
+
+  /* モーダル・影・3D 全体プレビューの背景 */
+  --overlay-bg: rgba(20, 20, 24, 0.4);
+  --shadow-color: rgba(20, 20, 30, 0.14);
+  --shadow-color-soft: rgba(20, 20, 30, 0.06);
+  --kb-preview-bg: #eceef1;
+
+  /* キーボードの図（Canvas）。JS が getComputedStyle で読む */
+  --canvas-key-bg: #e4e4e7;
+  --canvas-key-tilt: #c9b79c;
+  --canvas-key-border: #a8a8ae;
+  --canvas-key-selected-bg: #2a2a2e;
+  --canvas-key-selected-border: #000000;
+  --canvas-key-gloss: rgba(255, 255, 255, 0.55);
+  --canvas-label: #2a2a2e;
+  --canvas-label-selected: #ffffff;
+  /* キーのグループの色の初期値 (図のキーの縁取り) */
+  --group-1: #e53935;
+  --group-2: #1e88e5;
+  --group-3: #43a047;
+  --group-4: #fb8c00;
+  --group-5: #8e24aa;
+  --group-6: #00acc1;
+  --canvas-tilt-text: #9a5a10;
+
+  /* 3D プレビュー（Three.js）。単体と全体で共通 */
+  --preview-bg: #eceef1;
+  --preview-grid-main: #c4c7cd;
+  --preview-grid-sub: #d8dadf;
+  --preview-mesh: #7d8794;
+  --preview-fill-light: #b8c4d8;
+  --preview-front: #d9532e;
+  --preview-front-text: #ffffff;
+  --preview-dim: #0a7d5a;
+  --preview-dim-text: #0a3d2e;
+  --preview-dim-bg: #e6f5ef;
+  --preview-ground-light: #c9ced8;
+  --preview-edge: #1d2433;
+  --preview-section: #e0701a;
+  --preview-section-alt: #1f86d6;
+}

@@ -1,0 +1,16 @@
+Electroharmonix (Typodermic Fonts / Ray Larabie)
+Version 4.001
+Source: https://typodermicfonts.com/ (旧版 · CC0 によるパブリックドメイン)
+
+CC0 1.0 Universal (Public Domain Dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+--- 以下はフォントファイル (Electroharmonix.otf) の name テーブルに埋め込まれている文面 ---
+Copyright (nameID 0): Released in 2024 under CC0 license. No rights reserved.
+
+License description (nameID 13): This font has been released under a no rights reserved Creative Commons Zero license.  Please do not ask permission to do anything with these fonts. Whatever you want to do with this font, the answer will be yes. Please read about the CC0 Public Domain license before contacting me. https://creativecommons.org/publicdomain/zero/1.0/ To the extent possible under law, Raymond Larabie has waived all copyright and related or neighboring rights to this font. This work is published from Japan.
+
+
+License URL (nameID 14): https://creativecommons.org/publicdomain/zero/1.0/
+
+(注) ダウンロードしたフォント一式に readme などの別の文書は入っていなかった。確認はフォントに埋め込まれた上記の文面による。
